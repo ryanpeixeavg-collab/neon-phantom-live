@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T19:47:24Z",
-  "snapshotNote": "V121: hook de observação preparado; 116 commits verificados até o checkpoint, sem build/teste.",
+  "updatedAt": "2026-11-29T20:01:30.887Z",
+  "snapshotNote": "V124: retorno do desenvolvedor e retomada do projeto informados pelo titular; o painel não representa atividade em tempo real.",
   "release": {
     "passed": 0,
     "total": 6
@@ -12,9 +12,10 @@
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "V121 registrado no GitHub: patch nativo e leitura de preset preparados. Não há build/teste nem atividade humana ao vivo confirmados.",
-    "status": "waiting",
-    "waitingForAuthorization": true
+    "returnReportedByOwner": true,
+    "message": "O titular informou o retorno e a retomada do desenvolvimento. Este indicador não confirma presença humana nem atividade em tempo real.",
+    "status": "reported_return",
+    "waitingForAuthorization": false
   },
   "commitSnapshot": {
     "count": 116,
@@ -111,26 +112,25 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; snapshot sanitizado V121 publicado no repositório, deploy e acesso anônimo desta revisão pendentes de validação.",
+    "publicationStatus": "GitHub Pages ativo; atualização V124 enviada ao branch main e aguardando verificação pública desta revisão.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
     "message": "O painel recebe somente status sanitizado. V121: patch de observação runtime preparado; nenhuma configuração de gráficos é escrita. Sem runner remoto privado com custo zero verificado; build/teste pendente.",
     "siteChecks": {
-      "at": "2026-11-29T18:34:04Z",
-      "status": "passed",
-      "unauthenticated": true,
+      "at": "2026-11-29T20:01:30.887Z",
+      "status": "pending",
+      "unauthenticated": false,
       "checks": [
-        "HTTPS",
-        "status.json schema 1",
-        "HTML viewport",
-        "CSS responsivo",
-        "refresh de 60 segundos",
-        "aviso para Mary"
+        "Revisão V124 enviada; validação pública ainda pendente."
       ]
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T20:01:30.887Z",
+      "message": "V124: retorno e retomada do desenvolvimento informados pelo titular; mensagem atualizada no painel. Sem confirmação de atividade em tempo real."
+    },
     {
       "at": "2026-11-29T19:45:23Z",
       "message": "V121: patch fixado para observação em LLAppViewer::doFrame preparado; usa preset nativo em modo read-only e respeita AutoTune/fotografia. Sem build/teste."
@@ -166,10 +166,6 @@
     {
       "at": "2026-11-29T06:43:37Z",
       "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
-    },
-    {
-      "at": "2026-11-29T06:37:55Z",
-      "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
     }
   ],
   "lastActivityAt": "2026-11-29T19:45:23Z",
