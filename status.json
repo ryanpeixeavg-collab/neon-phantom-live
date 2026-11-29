@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T20:55:05Z",
-  "snapshotNote": "V126: núcleo opt-in teve salvaguardas de ownership e falha reforçadas; testes foram atualizados, porém build/CTest não executados. Backend nativo e chamada no runtime continuam pendentes. Acesso ao endpoint público não foi confirmado.",
+  "updatedAt": "2026-11-29T21:12:48Z",
+  "snapshotNote": "V127: proteção de restauração adicionada ao controlador opt-in; casos de regressão preparados, sem CTest. O runtime nativo continua sem escritas habilitadas e sem compilação validada.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Controlador opt-in: salvaguardas reforçadas; backend pendente",
-    "detail": "V126 reforçou a liberação de ownership ao detectar mudanças manuais e desarmou novas tentativas após falha transacional até opt-in explícito. Casos de regressão foram adicionados ao código de teste, mas não executados. O adapter nativo e a chamada no runtime Second Life não foram implementados; build e CTest permanecem pendentes."
+    "title": "Controlador opt-in: restauração protegida; backend pendente",
+    "detail": "V127 preserva ownership e snapshot se a restauração falhar, bloqueia tentativas repetidas e permite retry explícito. Casos de regressão foram preparados, mas CTest não foi executado. O backend nativo e a chamada no runtime Second Life continuam pendentes; nenhuma escrita foi habilitada."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "V126: alterações de segurança do controlador foram registradas no branch privado; testes atualizados não foram executados. O painel não confirma atividade humana em tempo real.",
+    "message": "V127: proteção contra falha de restauração e verificações de regressão foram registradas no branch privado. CTest e build não foram executados; o painel não confirma atividade humana em tempo real.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
@@ -42,8 +42,8 @@
     },
     {
       "name": "Controlador nativo opt-in",
-      "state": "Núcleo C++ atualizado; adaptador nativo pendente",
-      "detail": "Desligado por padrão. Mudança manual libera ownership sem restaurar sobre a escolha do usuário; falha transacional desarma novas tentativas até opt-in explícito. Casos de teste foram atualizados, não executados. Ainda não conectado ao runtime Second Life.",
+      "state": "Núcleo atualizado; adapter nativo pendente",
+      "detail": "Desligado por padrão. Edição manual libera ownership sem sobrepor a escolha do usuário. Falha de restauração mantém snapshot, é travada para evitar loop e permite retry explícito. Casos de teste preparados, não executados; integração ao runtime Second Life pendente.",
       "codeRecorded": true
     },
     {
@@ -95,8 +95,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — build V126 não executado.",
-    "tests": "Casos de regressão V126 atualizados; CTest não executado.",
+    "compilationErrors": "Não coletados — build V127 não executado.",
+    "tests": "Casos de regressão V127 para falha/retry explícito de restauração preparados; CTest não executado.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -117,11 +117,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Snapshot V126 atualizado no branch main do repositório público. O verificador externo não conseguiu abrir a página GitHub Pages nem status.json; deploy desta revisão e acesso anônimo permanecem sem confirmação.",
+    "publicationStatus": "Snapshot V127 registrado no branch main do repositório público. A verificação HTTPS/Pages da revisão anterior foi inconclusiva; o deploy e o acesso anônimo desta revisão ainda não estão confirmados.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "Nenhum serviço pago foi iniciado. Codex Cloud não está disponível no plano atual. Quota restante e hard stop de Actions/Codespaces não foram verificados; nenhum runner foi iniciado.",
+    "message": "Nenhum serviço pago foi iniciado. Nenhum runner privado está disponível nesta sessão; cota remanescente e hard stop de Actions/Codespaces não foram verificados. Codex Cloud e gatilhos Work não estão disponíveis no plano Free.",
     "siteChecks": {
       "at": "2026-11-29T20:55:05Z",
       "status": "inconclusive",
@@ -133,6 +133,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T21:12:48Z",
+      "message": "V127: restauração falha agora preserva ownership/snapshot e só permite nova tentativa explícita; regressões preparadas, não executadas."
+    },
     {
       "at": "2026-11-29T20:55:05Z",
       "message": "V126: salvaguardas do controlador opt-in reforçadas e regressões preparadas; runtime nativo, compilação e testes permanecem pendentes."
@@ -178,7 +182,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T20:55:05Z",
+  "lastActivityAt": "2026-11-29T21:12:48Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
