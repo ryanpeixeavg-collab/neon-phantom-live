@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T08:18:17Z",
-  "snapshotNote": "V113: overlay CMake para Second Life e fixture registrados; runner gratuito configurado para validar C++ assim que receber autorização read-only.",
+  "updatedAt": "2026-11-29T08:43:18Z",
+  "snapshotNote": "V117: protocolo privado de comandos e checkpoints preparado; despacho automatico e troca entre contas ainda nao confirmados.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Overlay CMake opcional para Second Life preparado",
-    "detail": "O overlay liga phantom_runtime_bridge ao alvo secondlife-bin em source checkout oficial. A source completa não foi copiada; chamadas de runtime, UI e compilação continuam pendentes."
+    "title": "Protocolo da ponte preparado; handoff pendente",
+    "detail": "Os arquivos privados de registro foram criados e lidos de volta. Nenhum mecanismo de acionamento automatico do Codex nem handshake entre contas foi confirmado. Nenhuma compilacao ou teste do viewer ocorreu nesta etapa."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Overlay CMake e fixture registrados. Build/test remoto e sincronização automática aguardam secrets limitados; atividade humana não confirmada.",
+    "message": "Protocolo da ponte registrado; acionamento automatico e troca autenticada entre contas ainda pendentes. Nenhuma atividade humana ao vivo foi confirmada.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 61,
-    "note": "61 commits verificados no snapshot; identificadores do repositório e do branch não são publicados."
+    "count": 67,
+    "note": "61 commits verificados no checkpoint V113 mais 6 commits de registro e validacao do protocolo V117."
   },
   "modules": [
     {
@@ -132,6 +132,10 @@
   },
   "events": [
     {
+      "at": "2026-11-29T08:43:18Z",
+      "message": "V117: protocolo privado e desafio de handshake preparados; nenhuma ponte automatica ou troca entre contas foi confirmada."
+    },
+    {
       "at": "2026-11-29T08:17:48Z",
       "message": "Overlay CMake para secondlife-bin e fixture de integração registrados; build/test ainda pendentes."
     },
@@ -164,10 +168,10 @@
       "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T08:08:05Z",
+  "lastActivityAt": "2026-11-29T08:43:18Z",
   "fileSnapshot": {
-    "count": 39,
+    "count": 44,
     "sourceCount": 19,
-    "note": "39 arquivos rastreados; 19 em src/ e modules/."
+    "note": "39 arquivos no checkpoint V113 mais os cinco arquivos privados de protocolo .ai-bridge."
   }
 }
