@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T21:45:48Z",
-  "snapshotNote": "V129: correção sintática no alvo de teste gráfico foi registrada no repositório privado. A mensagem do commit relata GCC/Clang CTest, mas não há status, workflow ou saída de testes anexada; resultado permanece não verificado. Handoff privado para os alvos independentes preparado.",
+  "updatedAt": "2026-11-29T22:30:44Z",
+  "snapshotNote": "V133: protótipo de interface isolado e contrato de integração de métricas registrados no branch privado codex/v133-xui-interface. XUI nativa, integração ao viewer, build e testes continuam pendentes.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Correção de teste registrada; compilação independente aguardando evidência",
-    "detail": "A correção de sintaxe do ponto de entrada do teste gráfico está registrada. A mensagem do commit relata CTest com GCC Release e Clang Debug, mas esta sessão não encontrou status checks, workflow ou saída reproduzível; o resultado ainda não é aprovado. O supervisor recebeu um handoff privado para validar graphics, telemetria, ponte de runtime e controlador de referência."
+    "title": "Protótipo de interface V133 registrado; integração nativa pendente",
+    "detail": "Protótipo local da interface NEON PHANTOM e contrato de métricas indisponíveis/sem simulação foram registrados no branch privado codex/v133-xui-interface. A base privada main ainda não contém a fonte completa do viewer; portanto XUI nativa, integração ao motor, compilação e testes não foram realizados."
   },
   "developer": {
     "activityConfirmed": false,
@@ -66,9 +66,9 @@
     },
     {
       "name": "Interface XUI e loja FREE/VIP",
-      "state": "Pendente",
-      "detail": "Não implementadas nesta branch verificada.",
-      "codeRecorded": false
+      "state": "Protótipo registrado; integração nativa pendente",
+      "detail": "Protótipo standalone de dashboard/Photo Studio e contrato de métricas registrados no branch privado codex/v133-xui-interface. XUI nativa, integração ao viewer, loja e build permanecem pendentes.",
+      "codeRecorded": true
     },
     {
       "name": "Controlador V74 de referência",
@@ -134,6 +134,10 @@
   },
   "events": [
     {
+      "at": "2026-11-29T22:30:44Z",
+      "message": "V133: protótipo de interface e contrato de integração de métricas registrados no branch privado; XUI nativa, conexão ao viewer, build e testes ainda pendentes."
+    },
+    {
       "at": "2026-11-29T21:45:48Z",
       "message": "V129: correção sintática do teste gráfico confirmada no código; CTest reportado no título do commit ainda sem evidência independente. Conjunto CMake/CTest encaminhado privadamente para validação."
     },
@@ -194,7 +198,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T21:45:48Z",
+  "lastActivityAt": "2026-11-29T22:30:44Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
