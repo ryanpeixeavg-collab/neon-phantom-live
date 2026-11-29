@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T21:12:48Z",
-  "snapshotNote": "V127: proteção de restauração adicionada ao controlador opt-in; casos de regressão preparados, sem CTest. O runtime nativo continua sem escritas habilitadas e sem compilação validada.",
+  "updatedAt": "2026-11-29T21:21:13Z",
+  "snapshotNote": "V128: regressões de AutoTune durante restauração e edição manual após falha foram preparadas. Build/CTest aguardam validação pelo supervisor no ambiente Linux isolado; esta sessão não executou compilação.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Controlador opt-in: restauração protegida; backend pendente",
-    "detail": "V127 preserva ownership e snapshot se a restauração falhar, bloqueia tentativas repetidas e permite retry explícito. Casos de regressão foram preparados, mas CTest não foi executado. O backend nativo e a chamada no runtime Second Life continuam pendentes; nenhuma escrita foi habilitada."
+    "title": "Testes independentes ampliados; execução remota pendente",
+    "detail": "V128 adicionou casos para impedir restauração durante AutoTune e preservar edições manuais após falha. O handoff privado aponta para os alvos CMake independentes; o supervisor deverá buscar o checkpoint no conector GitHub e executar CMake/Ninja/CTest em seu Linux isolado. Nenhuma compilação foi observada nesta sessão; o backend nativo permanece desligado."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "V127: proteção contra falha de restauração e verificações de regressão foram registradas no branch privado. CTest e build não foram executados; o painel não confirma atividade humana em tempo real.",
+    "message": "V128: testes independentes e handoff privado foram registrados para recuperação pelo supervisor. Compilação e CTest ainda não foram confirmados; o painel não indica atividade humana em tempo real.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
@@ -42,8 +42,8 @@
     },
     {
       "name": "Controlador nativo opt-in",
-      "state": "Núcleo atualizado; adapter nativo pendente",
-      "detail": "Desligado por padrão. Edição manual libera ownership sem sobrepor a escolha do usuário. Falha de restauração mantém snapshot, é travada para evitar loop e permite retry explícito. Casos de teste preparados, não executados; integração ao runtime Second Life pendente.",
+      "state": "Núcleo C++ e regressões ampliados; adapter nativo pendente",
+      "detail": "Desligado por padrão. Casos incluem opt-in, edição manual, falhas de apply/restore, retry explícito e AutoTune durante restauração. Build/CTest aguardam o supervisor em ambiente isolado; ainda sem adapter nativo/runtime.",
       "codeRecorded": true
     },
     {
@@ -95,8 +95,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — build V127 não executado.",
-    "tests": "Casos de regressão V127 para falha/retry explícito de restauração preparados; CTest não executado.",
+    "compilationErrors": "Não coletados — compilação remota não foi confirmada nesta sessão.",
+    "tests": "Regressões V128 preparadas para AutoTune durante restauração e edição manual após falha; execução CTest aguardando ambiente privado.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -117,11 +117,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Snapshot V127 registrado no branch main do repositório público. A verificação HTTPS/Pages da revisão anterior foi inconclusiva; o deploy e o acesso anônimo desta revisão ainda não estão confirmados.",
+    "publicationStatus": "Snapshot V128 atualizado no branch main. O verificador externo não confirmou o endpoint GitHub Pages; deploy e acesso anônimo desta revisão permanecem sem confirmação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "Nenhum serviço pago foi iniciado. Nenhum runner privado está disponível nesta sessão; cota remanescente e hard stop de Actions/Codespaces não foram verificados. Codex Cloud e gatilhos Work não estão disponíveis no plano Free.",
+    "message": "Handoff de build registrado na branch privada para o supervisor recuperar os componentes pelo próprio conector. Nenhum runner foi iniciado ou observado nesta sessão; custo zero do ambiente do supervisor ainda não foi verificado aqui.",
     "siteChecks": {
       "at": "2026-11-29T20:55:05Z",
       "status": "inconclusive",
@@ -133,6 +133,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T21:21:13Z",
+      "message": "V128: testes de AutoTune durante restauração e edição manual após falha adicionados; handoff privado ao runner Linux preparado, sem execução confirmada."
+    },
     {
       "at": "2026-11-29T21:12:48Z",
       "message": "V127: restauração falha agora preserva ownership/snapshot e só permite nova tentativa explícita; regressões preparadas, não executadas."
@@ -182,7 +186,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T21:12:48Z",
+  "lastActivityAt": "2026-11-29T21:21:13Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
