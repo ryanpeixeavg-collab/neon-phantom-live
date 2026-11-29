@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T22:30:44Z",
-  "snapshotNote": "V133: protótipo de interface isolado e contrato de integração de métricas registrados no branch privado codex/v133-xui-interface. XUI nativa, integração ao viewer, build e testes continuam pendentes.",
+  "updatedAt": "2026-11-29T22:46:20Z",
+  "snapshotNote": "V147: módulos C++ independentes para planejamento de recursos, frame time, recuperação consultiva, benchmark e sessão Photo Studio registrados no branch privado. Código e testes CMake preparados; compilação, CTest e integração ao viewer continuam pendentes.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Protótipo de interface V133 registrado; integração nativa pendente",
-    "detail": "Protótipo local da interface NEON PHANTOM e contrato de métricas indisponíveis/sem simulação foram registrados no branch privado codex/v133-xui-interface. A base privada main ainda não contém a fonte completa do viewer; portanto XUI nativa, integração ao motor, compilação e testes não foram realizados."
+    "title": "V147: código independente registrado; compilação e integração pendentes",
+    "detail": "Planejadores de prioridade, streaming de texturas e metadados de cache, monitor de frame time, núcleo consultivo de crash recovery, agregador de benchmarks e núcleo de sessão Photo Studio estão no branch privado. Todos permanecem sem ligação ao runtime oficial. Testes CTest estão preparados, mas não foram executados; métricas publicadas não incluem resultados de benchmark."
   },
   "developer": {
     "activityConfirmed": false,
@@ -54,15 +54,15 @@
     },
     {
       "name": "Adaptive Core e Performance Governor",
-      "state": "Integração pendente",
-      "detail": "Nenhuma integração com o viewer foi comprovada neste snapshot.",
-      "codeRecorded": false
+      "state": "Código registrado; runtime e validação pendentes",
+      "detail": "Política adaptativa e monitor de frame time estão na fonte privada. O monitor recebe timestamps reais do loop quando conectado; integração, compilação e testes ainda não foram confirmados.",
+      "codeRecorded": true
     },
     {
       "name": "Texturas, cache e Photo Studio",
-      "state": "Pendente",
-      "detail": "A integração funcional ao viewer e os testes de estabilidade ainda não foram feitos.",
-      "codeRecorded": false
+      "state": "Núcleos C++ registrados; runtime pendente",
+      "detail": "Plano de streaming respeita orçamento informado; cache mantém apenas metadados em memória e não apaga arquivos; Photo Studio mantém estado de sessão e limite de pixels. Integração nativa e CTest não executados.",
+      "codeRecorded": true
     },
     {
       "name": "Interface XUI e loja FREE/VIP",
@@ -74,6 +74,18 @@
       "name": "Controlador V74 de referência",
       "state": "Fonte C++ registrada; não compilada",
       "detail": "Fonte C++ registrada, alvo CMake e guardas de recuperação adicionados. Ainda não integrado ao viewer, compilado ou testado."
+    },
+    {
+      "name": "Prioridade e recuperação de recursos",
+      "state": "Núcleo C++ registrado; integração pendente",
+      "detail": "Pontuação determinística e recomendação de recuperação com opt-in desligado foram adicionadas. Nenhum efeito do viewer é executado pelo núcleo.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Benchmark Engine",
+      "state": "Agregador C++ registrado; sem medições publicadas",
+      "detail": "Agrega apenas amostras fornecidas pelo viewer. Nenhum benchmark foi executado.",
+      "codeRecorded": true
     }
   ],
   "platforms": [
@@ -96,7 +108,7 @@
   "validation": {
     "buildsInProgress": 0,
     "compilationErrors": "Não coletados nesta sessão; o resultado relatado ainda não veio acompanhado de saída de build.",
-    "tests": "Commit do teste gráfico relata aprovação em GCC Release e Clang Debug, mas sem status check, workflow ou output anexado. Conjunto CMake/Ninja/CTest para os alvos independentes aguarda resultado verificável do supervisor.",
+    "tests": "Nove alvos CTest estão preparados para validar o snapshot privado V147. Nenhuma compilação ou execução CTest deste snapshot foi confirmada. Benchmarks permanecem não executados.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -133,6 +145,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T22:46:20Z",
+      "message": "V147: módulos C++ independentes e nove alvos CTest registrados no branch privado; compilação, testes e integração ao runtime aguardam validação."
+    },
     {
       "at": "2026-11-29T22:30:44Z",
       "message": "V133: protótipo de interface e contrato de integração de métricas registrados no branch privado; XUI nativa, conexão ao viewer, build e testes ainda pendentes."
@@ -198,7 +214,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T22:30:44Z",
+  "lastActivityAt": "2026-11-29T22:46:20Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
