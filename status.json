@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T08:49:42Z",
-  "snapshotNote": "V117: protocolo privado de comandos/checkpoints preparado; handshake entre contas e despacho automatico continuam pendentes.",
+  "updatedAt": "2026-11-29T18:33:04Z",
+  "snapshotNote": "V119: hardening de telemetria registrado; teste de unidade ainda nao executado e handshake pendente.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Protocolo da ponte preparado; handoff pendente",
-    "detail": "Os arquivos privados de registro foram criados e lidos de volta. Nenhum mecanismo de acionamento automatico do Codex nem handshake entre contas foi confirmado. Nenhuma compilacao ou teste do viewer ocorreu nesta etapa."
+    "title": "Sanitizacao de telemetria adicionada; teste pendente",
+    "detail": "A ponte de runtime descarta metricas fora dos limites e contadores RAM inconsistentes. Checks foram adicionados, mas nao executados. Integracao ao runtime oficial, compilacao e handshake entre contas permanecem pendentes."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Protocolo da ponte registrado; acionamento automatico e troca autenticada entre contas ainda pendentes. Nenhuma atividade humana ao vivo foi confirmada.",
+    "message": "Hardening C++ registrado sem build/test. O desafio de handshake aguarda uma resposta real; atividade humana ao vivo nao confirmada.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 69,
-    "note": "69 commits registrados no checkpoint V117; arquivos e contagem foram verificados no branch privado."
+    "count": 79,
+    "note": "79 commits registrados no checkpoint V119; contagem calculada no branch privado."
   },
   "modules": [
     {
@@ -35,8 +35,8 @@
     },
     {
       "name": "Ponte de runtime",
-      "state": "Código registrado",
-      "detail": "Combina CPU/RAM com FPS e VRAM somente quando o renderer fornece medições. Harness presente, não executado.",
+      "state": "Hardening registrado; nao compilado",
+      "detail": "Descarta metricas nativas ou do renderer fora do intervalo e contadores RAM inconsistentes. Checks adicionados, nao executados; hook nativo do viewer permanece pendente.",
       "codeRecorded": true
     },
     {
@@ -88,8 +88,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — nenhum build foi executado.",
-    "tests": "Harness C++ e fixture do overlay registrados; ainda não executados.",
+    "compilationErrors": "Nao coletados — o codigo V119 nao foi compilado.",
+    "tests": "Checks de metricas invalidas adicionados ao C++; nao executados.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executáveis, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -110,11 +110,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; ultimo smoke test HTTPS anonimo passou em 6 checagens na revisao V117 anterior.",
+    "publicationStatus": "GitHub Pages ativo; verificacao anonima executa apos publicacao.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
-    "message": "O smoke test público passou. A compilação remota dos componentes continua pendente da configuração dos secrets de leitura; nenhum código privado ou credencial é publicado.",
+    "message": "O workflow publico foi restringido a verificacoes do painel e nao baixa codigo privado. A compilacao do viewer aguarda um runner privado com limite de custo zero confirmado.",
     "siteChecks": {
       "at": "2026-11-29T08:14:38Z",
       "status": "passed",
@@ -131,6 +131,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T18:33:04Z",
+      "message": "V119: hardening de telemetria e checks registrados; compilacao/testes nao executados; handshake pendente."
+    },
     {
       "at": "2026-11-29T08:49:42Z",
       "message": "V117: status interno sincronizado com o checkpoint privado; troca autenticada entre contas permanece pendente."
@@ -168,10 +172,10 @@
       "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T08:49:42Z",
+  "lastActivityAt": "2026-11-29T18:33:04Z",
   "fileSnapshot": {
     "count": 44,
     "sourceCount": 19,
-    "note": "44 arquivos rastreados, incluindo cinco arquivos privados .ai-bridge."
+    "note": "44 arquivos rastreados no branch privado; nenhum arquivo-fonte foi copiado para o repositorio publico."
   }
 }
