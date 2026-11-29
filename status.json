@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T22:46:20Z",
-  "snapshotNote": "V147: módulos C++ independentes para planejamento de recursos, frame time, recuperação consultiva, benchmark e sessão Photo Studio registrados no branch privado. Código e testes CMake preparados; compilação, CTest e integração ao viewer continuam pendentes.",
+  "updatedAt": "2026-11-29T22:50:45Z",
+  "snapshotNote": "V147: núcleos C++ independentes de recursos, telemetria, recuperação consultiva, benchmark e Photo Studio registrados no branch privado. Layout CMake para instalação de bibliotecas e headers também preparado; sem build, CTest, pacote ou integração ao viewer.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
     "title": "V147: código independente registrado; compilação e integração pendentes",
-    "detail": "Planejadores de prioridade, streaming de texturas e metadados de cache, monitor de frame time, núcleo consultivo de crash recovery, agregador de benchmarks e núcleo de sessão Photo Studio estão no branch privado. Todos permanecem sem ligação ao runtime oficial. Testes CTest estão preparados, mas não foram executados; métricas publicadas não incluem resultados de benchmark."
+    "detail": "Planejadores de prioridade, streaming de texturas e metadados de cache, monitor de frame time, núcleo consultivo de crash recovery, agregador de benchmarks e núcleo de sessão Photo Studio estão no branch privado. Todos permanecem sem ligação ao runtime oficial. Testes CTest estão preparados, mas não foram executados; métricas publicadas não incluem resultados de benchmark. Layout de instalação de componentes CMake preparado; nenhum pacote ou instalador foi gerado."
   },
   "developer": {
     "activityConfirmed": false,
@@ -86,6 +86,12 @@
       "state": "Agregador C++ registrado; sem medições publicadas",
       "detail": "Agrega apenas amostras fornecidas pelo viewer. Nenhum benchmark foi executado.",
       "codeRecorded": true
+    },
+    {
+      "name": "Distribuição de componentes",
+      "state": "Layout CMake registrado; pacote não gerado",
+      "detail": "Regras de instalação de bibliotecas e headers foram preparadas. Nenhum comando install, pacote ou instalador foi executado.",
+      "codeRecorded": true
     }
   ],
   "platforms": [
@@ -146,8 +152,8 @@
   },
   "events": [
     {
-      "at": "2026-11-29T22:46:20Z",
-      "message": "V147: módulos C++ independentes e nove alvos CTest registrados no branch privado; compilação, testes e integração ao runtime aguardam validação."
+      "at": "2026-11-29T22:50:45Z",
+      "message": "V147: módulos C++ independentes, nove alvos CTest e layout de instalação CMake registrados no branch privado; build, testes, pacote e integração ao runtime aguardam validação."
     },
     {
       "at": "2026-11-29T22:30:44Z",
@@ -214,7 +220,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T22:46:20Z",
+  "lastActivityAt": "2026-11-29T22:50:45Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
