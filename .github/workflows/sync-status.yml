@@ -64,7 +64,8 @@ jobs:
           branch_path = "repos/" + PRIVATE_REPO + "/branches/" + urllib.parse.quote(PRIVATE_REF, safe="")
           branch = api("GET", branch_path, PRIVATE_TOKEN)
           head = branch["commit"]["sha"]
-          latest = branch["commit"]["commit"]["author"]["date"]
+          branch_head_at = branch["commit"]["commit"]["author"]["date"]
+          activity_at = source.get("lastActivityAt")
 
           source_path = (
               "repos/" + PRIVATE_REPO +
@@ -140,11 +141,11 @@ jobs:
               "events",
           )
           status = {key: source[key] for key in safe_keys if key in source}
-          status["updatedAt"] = latest
-          status["lastActivityAt"] = latest
+          status["updatedAt"] = source.get("updatedAt", branch_head_at)
+          status["lastActivityAt"] = activity_at or branch_head_at
           status["commitSnapshot"] = {
               "count": commits,
-              "note": f"{commits} commits verificados na branch privada até {latest}; o snapshot atual é publicado separadamente.",
+              "note": f"{commits} commits verificados na branch privada até {branch_head_at}.",
           }
           status["fileSnapshot"] = {
               "count": len(files),
@@ -179,17 +180,17 @@ jobs:
           status["developer"] = developer
 
           status["snapshotNote"] = (
-              f"Snapshot sanitizado do branch privado; atividade registrada até {latest}. "
+              f"Snapshot sanitizado do último checkpoint confirmado em {status['updatedAt']}; contagem de commits verificada em {branch_head_at}. "
               "A consulta no navegador ocorre a cada 60 segundos; esta cópia verifica novos checkpoints a cada 15 minutos."
           )
           status["events"] = [
               {
-                  "at": latest,
-                  "message": "Último commit registrado no branch privado; detalhes do código permanecem privados.",
+                  "at": activity_at or branch_head_at,
+                  "message": "Último commit de desenvolvimento registrado; detalhes do código permanecem privados.",
               }
           ] + [
               event for event in status.get("events", [])
-              if isinstance(event, dict) and event.get("at") != latest
+              if isinstance(event, dict) and event.get("at") != (activity_at or branch_head_at)
           ]
           status["events"] = status["events"][:8]
 
