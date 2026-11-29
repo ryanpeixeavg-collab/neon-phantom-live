@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T18:36:02Z",
-  "snapshotNote": "V119: hardening de telemetria registrado; checks C++ adicionados, mas nao executados; handshake pendente.",
+  "updatedAt": "2026-11-29T18:41:59Z",
+  "snapshotNote": "V119: fila priorizada registrada no checkpoint privado; 84 commits no snapshot; sem build/teste C++; handshake pendente.",
   "release": {
     "passed": 0,
     "total": 6
@@ -17,8 +17,8 @@
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 81,
-    "note": "81 commits verificados no checkpoint V119; detalhes do codigo permanecem privados."
+    "count": 84,
+    "note": "84 commits no snapshot V119 da branch privada; detalhes do código permanecem privados."
   },
   "modules": [
     {
@@ -110,7 +110,7 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; smoke test anonimo mais recente passou em 6 checks.",
+    "publicationStatus": "GitHub Pages ativo; a nova revisão do status aguarda validação anônima após deploy.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
@@ -130,6 +130,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T18:41:59Z",
+      "message": "V119: fila de integração e validação confirmada; status público sincronizado com snapshot sanitizado de 84 commits, sem build/teste."
+    },
     {
       "at": "2026-11-29T18:36:02Z",
       "message": "V119: status sanitizado atualizado; workflow publico sem acesso a fonte privada; checks do dashboard passaram."
@@ -165,13 +169,9 @@
     {
       "at": "2026-11-29T06:37:55Z",
       "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
-    },
-    {
-      "at": "2026-11-29T06:36:00Z",
-      "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T18:36:02Z",
+  "lastActivityAt": "2026-11-29T18:41:59Z",
   "fileSnapshot": {
     "count": 44,
     "sourceCount": 19,
