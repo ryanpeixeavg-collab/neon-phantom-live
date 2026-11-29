@@ -65,7 +65,6 @@ jobs:
           branch = api("GET", branch_path, PRIVATE_TOKEN)
           head = branch["commit"]["sha"]
           branch_head_at = branch["commit"]["commit"]["author"]["date"]
-          activity_at = source.get("lastActivityAt")
 
           source_path = (
               "repos/" + PRIVATE_REPO +
@@ -75,6 +74,7 @@ jobs:
           source_file = api("GET", source_path, PRIVATE_TOKEN)
           source_bytes = base64.b64decode(source_file["content"])
           source = json.loads(source_bytes.decode("utf-8"))
+          activity_at = source.get("lastActivityAt")
 
           secret_pattern = re.compile(
               r"(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
