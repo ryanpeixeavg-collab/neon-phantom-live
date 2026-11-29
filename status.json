@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T20:33:08Z",
+  "updatedAt": "2026-11-29T20:34:03Z",
   "snapshotNote": "V125: controlador opt-in de perfis e testes unitários preparados; sem backend nativo integrado, build ou execução dos testes. Publicação V124 continua sem validação do endpoint externo.",
   "release": {
     "passed": 0,
@@ -18,8 +18,8 @@
     "waitingForAuthorization": false
   },
   "commitSnapshot": {
-    "count": 136,
-    "note": "136 commits à frente de main, verificados por comparação do GitHub no branch privado. A contagem inclui documentação, registros da ponte, código e testes; não representa 136 funcionalidades concluídas."
+    "count": 137,
+    "note": "137 commits à frente de main, verificados por comparação do GitHub em 2026-11-29T20:34:03Z. A contagem inclui documentação, registros da ponte, código e testes; não representa 137 funcionalidades concluídas."
   },
   "modules": [
     {
