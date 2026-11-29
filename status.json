@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T07:23:20Z",
-  "snapshotNote": "Snapshot sanitizado do checkpoint V107. O site consulta os dados a cada 60 segundos; a sincronização automática verificará novos checkpoints a cada 15 minutos após configuração do segredo read-only.",
+  "updatedAt": "2026-11-29T07:25:15Z",
+  "snapshotNote": "Checkpoint V107 sanitizado. A interface consulta o JSON a cada 60 segundos; o workflow gratuito verifica a branch privada a cada 15 minutos quando o segredo read-only estiver configurado.",
   "release": {
     "passed": 0,
     "total": 6
@@ -101,13 +101,17 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages habilitado; acesso HTTPS pendente de validação externa",
+    "publicationStatus": "GitHub Pages habilitado; acesso HTTP externo não validado nesta sessão",
     "paidServicesStarted": 0,
     "billingVerified": false,
-    "syncAuthorization": "Aguardando segredo read-only PHANTON_PRIVATE_STATUS_READ_TOKEN",
-    "message": "Workflow gratuito de sincronização configurado no repositório público; aguardando segredo de leitura limitada para o status privado. Apenas JSON validado será publicado. A API do GitHub confirma Pages habilitado; teste HTTP direto indisponível nesta sessão. Nenhum serviço pago iniciado."
+    "syncAuthorization": "Aguardando segredo read-only do titular",
+    "message": "Workflow de sincronização implementado no repositório público. Utiliza runner padrão gratuito, lê somente o JSON sanitizado e não copia código privado. A execução aguarda o segredo PHANTON_PRIVATE_STATUS_READ_TOKEN. Nenhum serviço pago foi iniciado."
   },
   "events": [
+    {
+      "at": "2026-11-29T07:25:15Z",
+      "message": "Painel atualizado com contagem de arquivos, último commit e indicadores de status por cor; sincronização automática preparada e aguardando segredo read-only."
+    },
     {
       "at": "2026-11-29T07:17:24Z",
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
