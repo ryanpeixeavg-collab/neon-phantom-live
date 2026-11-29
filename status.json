@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T21:21:13Z",
-  "snapshotNote": "V128: regressões de AutoTune durante restauração e edição manual após falha foram preparadas. Build/CTest aguardam validação pelo supervisor no ambiente Linux isolado; esta sessão não executou compilação.",
+  "updatedAt": "2026-11-29T21:25:23Z",
+  "snapshotNote": "V128: parser Linux de CPU e regressões do controlador foram ampliados. Handoff GCC/Clang + CMake/Ninja/CTest segue privado; build e execução ainda não foram confirmados.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Testes independentes ampliados; execução remota pendente",
-    "detail": "V128 adicionou casos para impedir restauração durante AutoTune e preservar edições manuais após falha. O handoff privado aponta para os alvos CMake independentes; o supervisor deverá buscar o checkpoint no conector GitHub e executar CMake/Ninja/CTest em seu Linux isolado. Nenhuma compilação foi observada nesta sessão; o backend nativo permanece desligado."
+    "title": "Telemetria e proteções independentes preparadas; build pendente",
+    "detail": "V128 tornou estrita a validação dos campos de /proc/stat, rejeitando dados finais inválidos e overflow sem contar guest duas vezes. Também adicionou regressões para AutoTune durante restauração e edição manual após falha. Testes não executados; o supervisor deverá buscar o checkpoint privado e devolver evidências."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "V128: testes independentes e handoff privado foram registrados para recuperação pelo supervisor. Compilação e CTest ainda não foram confirmados; o painel não indica atividade humana em tempo real.",
+    "message": "V128: parser de CPU Linux e regressões C++ foram atualizados; handoff privado preparado para o supervisor. Build/CTest não foram confirmados e o painel não representa atividade humana em tempo real.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
@@ -31,7 +31,7 @@
     {
       "name": "Telemetria de sistema",
       "state": "Código registrado",
-      "detail": "CPU e RAM em fonte para Windows, Linux e macOS. FPS do viewer e estimativa de orçamento VRAM por texturas/vertex estão disponíveis no adaptador; GPU utilization e VRAM total do sistema seguem indisponíveis.",
+      "detail": "CPU e RAM multiplataforma permanecem em fonte; parser Linux agora valida toda a linha /proc/stat e rejeita campos finais inválidos/overflow. FPS e orçamento VRAM vêm do adaptador do viewer; GPU utilization e VRAM total seguem indisponíveis.",
       "codeRecorded": true
     },
     {
@@ -43,7 +43,7 @@
     {
       "name": "Controlador nativo opt-in",
       "state": "Núcleo C++ e regressões ampliados; adapter nativo pendente",
-      "detail": "Desligado por padrão. Casos incluem opt-in, edição manual, falhas de apply/restore, retry explícito e AutoTune durante restauração. Build/CTest aguardam o supervisor em ambiente isolado; ainda sem adapter nativo/runtime.",
+      "detail": "Casos cobrem cinco perfis, AutoTune/fotografia, mudanças manuais, falhas de apply/restore e retry explícito. Build/CTest aguardam supervisor no runner privado; adapter/runtime ainda pendentes e escritas desligadas.",
       "codeRecorded": true
     },
     {
@@ -95,8 +95,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — compilação remota não foi confirmada nesta sessão.",
-    "tests": "Regressões V128 preparadas para AutoTune durante restauração e edição manual após falha; execução CTest aguardando ambiente privado.",
+    "compilationErrors": "Não coletados — compilação não confirmada.",
+    "tests": "Regressões de parser CPU Linux, AutoTune durante restauração e edição manual após falha preparadas. Aguardando execução GCC/Clang com CTest no ambiente privado do supervisor.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -117,11 +117,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Snapshot V128 atualizado no branch main. O verificador externo não confirmou o endpoint GitHub Pages; deploy e acesso anônimo desta revisão permanecem sem confirmação.",
+    "publicationStatus": "Snapshot V128 atualizado no branch main. O acesso HTTPS ao endpoint GitHub Pages ainda não está confirmado pelo verificador externo.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "Handoff de build registrado na branch privada para o supervisor recuperar os componentes pelo próprio conector. Nenhum runner foi iniciado ou observado nesta sessão; custo zero do ambiente do supervisor ainda não foi verificado aqui.",
+    "message": "Handoff privado aponta para o commit de código e comandos GCC/Clang + CMake/Ninja/CTest. O supervisor deverá executar após confirmar custo zero; esta sessão não observa o ambiente nem iniciou runner.",
     "siteChecks": {
       "at": "2026-11-29T20:55:05Z",
       "status": "inconclusive",
@@ -133,6 +133,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T21:25:23Z",
+      "message": "V128: parser Linux de CPU passou a rejeitar tokens finais inválidos/overflow; regressões do controlador preparadas, sem execução."
+    },
     {
       "at": "2026-11-29T21:21:13Z",
       "message": "V128: testes de AutoTune durante restauração e edição manual após falha adicionados; handoff privado ao runner Linux preparado, sem execução confirmada."
@@ -186,7 +190,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T21:21:13Z",
+  "lastActivityAt": "2026-11-29T21:25:23Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
