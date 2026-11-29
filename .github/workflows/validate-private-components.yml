@@ -1,11 +1,6 @@
 name: Validate sanitized viewer snapshot
 
 on:
-  workflow_run:
-    workflows:
-      - pages build and deployment
-    types:
-      - completed
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
@@ -23,6 +18,7 @@ on:
       - .github/workflows/validate-private-components.yml
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -52,6 +48,7 @@ jobs:
           import subprocess
           import sys
           import tempfile
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -83,6 +80,29 @@ jobs:
               raw, _ = request(API + "/" + path.lstrip("/"), token, method, payload)
               return json.loads(raw.decode("utf-8"))
 
+          def wait_for_pages_deployment():
+              head_sha = os.environ.get("GITHUB_SHA", "")
+              if not head_sha:
+                  return False
+              runs_path = f"repos/{PUBLIC_REPO}/actions/runs?per_page=100"
+              for _ in range(36):
+                  run_list = api("GET", runs_path, PUBLIC_TOKEN)
+                  matching = next(
+                      (
+                          run for run in run_list.get("workflow_runs", [])
+                          if run.get("head_sha") == head_sha
+                          and run.get("name") == "pages build and deployment"
+                      ),
+                      None,
+                  )
+                  if matching and matching.get("status") == "completed":
+                      if matching.get("conclusion") != "success":
+                          return False
+                      time.sleep(5)
+                      return True
+                  time.sleep(5)
+              return False
+
           def check_site():
               # Requests deliberately carry no authentication header.
               html_raw, _ = request(SITE_URL)
@@ -106,10 +126,12 @@ jobs:
               return len(checks)
 
           try:
+              if not wait_for_pages_deployment():
+                  raise RuntimeError("pages deployment")
               check_count = check_site()
-              print(f"Public HTTPS smoke check passed ({check_count} checks; no authentication used).")
+              print(f"Latest Pages deployment and anonymous HTTPS smoke check passed ({check_count} checks).")
           except Exception:
-              print("Public HTTPS smoke check failed; response details were suppressed.")
+              print("Latest Pages deployment or anonymous HTTPS smoke check failed; response details were suppressed.")
               sys.exit(1)
 
           if not (PRIVATE_REPO and PRIVATE_REF and PRIVATE_TOKEN):
