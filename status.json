@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T18:41:59Z",
-  "snapshotNote": "V119: fila priorizada registrada no checkpoint privado; 84 commits no snapshot; sem build/teste C++; handshake pendente.",
+  "updatedAt": "2026-11-29T18:57:42Z",
+  "snapshotNote": "V120: round-trip do nonce confirmado no GitHub; identidade OpenAI e despacho automatico nao verificados; viewer sem build/teste.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Hardening de telemetria registrado; sem build",
-    "detail": "O componente C++ descarta metricas fora dos limites e RAM inconsistente. Checks unitarios foram adicionados, mas nao executados. Integracao ao runtime oficial e comunicacao entre contas continuam pendentes."
+    "title": "Handshake GitHub confirmado; viewer sem build",
+    "detail": "A resposta ao desafio foi verificada no commit da branch privada. Isso confirma a troca pelo GitHub; identidade da conta OpenAI e despacho automatico nao foram verificados. Integracao ao runtime oficial, compilacao e testes do viewer continuam pendentes."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Codigo C++ e checks registrados sem build/test. Handshake aguarda resposta real; atividade humana ao vivo nao confirmada.",
+    "message": "Handshake do GitHub confirmado. Identidade da conta OpenAI e despacho automatico nao verificados. O viewer continua sem build/teste; atividade humana ao vivo nao confirmada.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
     "count": 84,
-    "note": "84 commits no snapshot V119 da branch privada; detalhes do código permanecem privados."
+    "note": "84 commits no snapshot V119; a contagem do branch nao foi revalidada apos os commits da ponte V120."
   },
   "modules": [
     {
@@ -110,11 +110,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; a nova revisão do status aguarda validação anônima após deploy.",
+    "publicationStatus": "GitHub Pages ativo; status V120 atualizado no repositorio publico, deploy desta revisao pendente de validacao.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
-    "message": "O workflow publico valida somente o dashboard e nao busca nem compila codigo privado. Build/test do viewer aguarda runner privado com custo zero confirmado.",
+    "message": "O workflow publico valida somente o dashboard e nao busca nem compila codigo privado. O round-trip do nonce foi confirmado no GitHub; identidade OpenAI e despacho automatico nao. Build/test do viewer aguarda runner privado com custo zero confirmado.",
     "siteChecks": {
       "at": "2026-11-29T18:34:04Z",
       "status": "passed",
@@ -130,6 +130,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T18:57:42Z",
+      "message": "V120: resposta ao desafio verificada no GitHub; identidade OpenAI e despacho automatico continuam sem validacao."
+    },
     {
       "at": "2026-11-29T18:41:59Z",
       "message": "V119: fila de integração e validação confirmada; status público sincronizado com snapshot sanitizado de 84 commits, sem build/teste."
@@ -165,10 +169,6 @@
     {
       "at": "2026-11-29T06:43:37Z",
       "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
-    },
-    {
-      "at": "2026-11-29T06:37:55Z",
-      "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
     }
   ],
   "lastActivityAt": "2026-11-29T18:41:59Z",
