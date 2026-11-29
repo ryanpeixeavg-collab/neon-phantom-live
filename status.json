@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T08:14:15Z",
-  "snapshotNote": "Checkpoint V113: overlay CMake opcional preparado para a ponte recuperada; build/testes aguardam acesso remoto autorizado.",
+  "updatedAt": "2026-11-29T08:18:17Z",
+  "snapshotNote": "V113: overlay CMake para Second Life e fixture registrados; runner gratuito configurado para validar C++ assim que receber autorização read-only.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
     "title": "Overlay CMake opcional para Second Life preparado",
-    "detail": "O overlay associa phantom_runtime_bridge ao alvo oficial secondlife-bin quando usado com uma source checkout oficial. A source completa não está neste snapshot; integração em runtime, interface e compilação ainda não foram comprovadas."
+    "detail": "O overlay liga phantom_runtime_bridge ao alvo secondlife-bin em source checkout oficial. A source completa não foi copiada; chamadas de runtime, UI e compilação continuam pendentes."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Overlay de integração CMake registrado. Compilação/testes remotos e sincronização automática aguardam configuração de secrets limitados; atividade humana ao vivo não confirmada.",
+    "message": "Overlay CMake e fixture registrados. Build/test remoto e sincronização automática aguardam secrets limitados; atividade humana não confirmada.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 60,
-    "note": "60 commits verificados no snapshot; nenhum identificador do repositório privado é publicado."
+    "count": 61,
+    "note": "61 commits verificados no snapshot; identificadores do repositório e do branch não são publicados."
   },
   "modules": [
     {
@@ -37,6 +37,12 @@
       "name": "Ponte de runtime",
       "state": "Código registrado",
       "detail": "Combina CPU/RAM com FPS e VRAM somente quando o renderer fornece medições. Harness presente, não executado.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Overlay CMake Second Life",
+      "state": "Preparado; não compilado",
+      "detail": "CMAKE_PROJECT_INCLUDE opcional liga phantom_runtime_bridge ao alvo secondlife-bin; fixture adicionada. A source oficial completa, chamadas de runtime e UI ainda não estão integradas.",
       "codeRecorded": true
     },
     {
@@ -83,7 +89,7 @@
   "validation": {
     "buildsInProgress": 0,
     "compilationErrors": "Não coletados — nenhum build foi executado.",
-    "tests": "Harnesses C++ e fixture do overlay registrados; ainda não executados.",
+    "tests": "Harness C++ e fixture do overlay registrados; ainda não executados.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executáveis, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -107,17 +113,17 @@
     "publicationStatus": "GitHub Pages ativo; smoke test HTTPS público aprovado sem autenticação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
-    "syncAuthorization": "Aguardando secrets de repositório, ref e token read-only do titular.",
-    "message": "Smoke test público concluído em runner padrão de repositório público. A validação do C++ é uma etapa separada e aguarda acesso de leitura configurado; nenhum código privado ou credencial é publicado.",
+    "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
+    "message": "O smoke test público passou. A compilação remota dos componentes continua pendente da configuração dos secrets de leitura; nenhum código privado ou credencial é publicado.",
     "siteChecks": {
-      "at": "2026-11-29T08:10:28Z",
+      "at": "2026-11-29T08:14:38Z",
       "status": "passed",
       "unauthenticated": true,
       "checks": [
         "HTTPS 200",
         "HTML 200",
         "status.json schema 1",
-        "CSS/JavaScript 200",
+        "CSS e JavaScript 200",
         "viewport e media queries responsivos",
         "refresh de 60 s",
         "aviso fixado e mensagem para Mary"
@@ -126,12 +132,16 @@
   },
   "events": [
     {
-      "at": "2026-11-29T08:08:05Z",
-      "message": "Overlay CMake e fixture de build preparados para ligar a ponte ao alvo oficial secondlife-bin; build e testes ainda pendentes."
+      "at": "2026-11-29T08:17:48Z",
+      "message": "Overlay CMake para secondlife-bin e fixture de integração registrados; build/test ainda pendentes."
     },
     {
-      "at": "2026-11-29T08:10:28Z",
-      "message": "Smoke test anônimo via HTTPS aprovou página, JSON, CSS/JavaScript, schema, responsividade declarada, atualização de 60 s e aviso fixado."
+      "at": "2026-11-29T08:14:38Z",
+      "message": "Smoke test anônimo via HTTPS aprovou site, JSON, CSS/JavaScript, responsividade declarada, refresh e aviso permanente."
+    },
+    {
+      "at": "2026-11-29T08:17:48Z",
+      "message": "Status V113 atualizado: overlay CMake para secondlife-bin e fixture de integração registrados; ainda sem build/test."
     },
     {
       "at": "2026-11-29T08:12:10Z",
@@ -152,16 +162,12 @@
     {
       "at": "2026-11-29T06:36:00Z",
       "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
-    },
-    {
-      "at": "2026-11-29T06:10:43Z",
-      "message": "Frontend público sanitizado, responsivo e snapshot de status registrados no branch privado; site ainda não publicado."
     }
   ],
   "lastActivityAt": "2026-11-29T08:08:05Z",
   "fileSnapshot": {
     "count": 39,
     "sourceCount": 19,
-    "note": "39 arquivos rastreados no snapshot; 19 em src/ e modules/."
+    "note": "39 arquivos rastreados; 19 em src/ e modules/."
   }
 }
