@@ -19,8 +19,7 @@
   },
   "commitSnapshot": {
     "count": 133,
-    "asOfHead": "a1f914f864d3c6f5e8c52d96ccb663d03caacb1a",
-    "note": "133 commits à frente de main, verificados por comparação do GitHub neste checkpoint. A contagem inclui documentação, registros da ponte, código e testes; não representa 133 funcionalidades concluídas."
+    "note": "133 commits à frente de main, verificados por comparação do GitHub em 2026-11-29. A contagem inclui documentação, registros da ponte, código e testes; não representa 133 funcionalidades concluídas."
   },
   "modules": [
     {
