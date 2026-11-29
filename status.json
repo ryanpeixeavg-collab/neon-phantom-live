@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T21:25:23Z",
-  "snapshotNote": "V128: parser Linux de CPU e regressões do controlador foram ampliados. Handoff GCC/Clang + CMake/Ninja/CTest segue privado; build e execução ainda não foram confirmados.",
+  "updatedAt": "2026-11-29T21:45:48Z",
+  "snapshotNote": "V129: correção sintática no alvo de teste gráfico foi registrada no repositório privado. A mensagem do commit relata GCC/Clang CTest, mas não há status, workflow ou saída de testes anexada; resultado permanece não verificado. Handoff privado para os alvos independentes preparado.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Telemetria e proteções independentes preparadas; build pendente",
-    "detail": "V128 tornou estrita a validação dos campos de /proc/stat, rejeitando dados finais inválidos e overflow sem contar guest duas vezes. Também adicionou regressões para AutoTune durante restauração e edição manual após falha. Testes não executados; o supervisor deverá buscar o checkpoint privado e devolver evidências."
+    "title": "Correção de teste registrada; compilação independente aguardando evidência",
+    "detail": "A correção de sintaxe do ponto de entrada do teste gráfico está registrada. A mensagem do commit relata CTest com GCC Release e Clang Debug, mas esta sessão não encontrou status checks, workflow ou saída reproduzível; o resultado ainda não é aprovado. O supervisor recebeu um handoff privado para validar graphics, telemetria, ponte de runtime e controlador de referência."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "V128: parser de CPU Linux e regressões C++ foram atualizados; handoff privado preparado para o supervisor. Build/CTest não foram confirmados e o painel não representa atividade humana em tempo real.",
+    "message": "V129: correção de sintaxe e pedido privado de validação CMake/Ninja/CTest registrados. O painel não confirma atividade humana em tempo real nem build/testes ainda sem evidência.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
@@ -24,26 +24,26 @@
   "modules": [
     {
       "name": "Política dos cinco perfis",
-      "state": "Código registrado",
-      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Mapeamento canônico para níveis oficiais 0, 1, 3, 5 e 6 preparado; os níveis ainda não são aplicados no viewer.",
+      "state": "Código registrado; validação aguardando evidências",
+      "detail": "Cinco perfis e mapeamento para níveis oficiais permanecem em fonte. Correção de sintaxe no teste registrada; o título do commit relata GCC/Clang CTest, mas não foram encontrados status, workflow ou saída para comprovar execução.",
       "codeRecorded": true
     },
     {
       "name": "Telemetria de sistema",
       "state": "Código registrado",
-      "detail": "CPU e RAM multiplataforma permanecem em fonte; parser Linux agora valida toda a linha /proc/stat e rejeita campos finais inválidos/overflow. FPS e orçamento VRAM vêm do adaptador do viewer; GPU utilization e VRAM total seguem indisponíveis.",
+      "detail": "CPU/RAM multiplataforma, parser Linux estrito, FPS do viewer e estimativa VRAM de recursos continuam no código. Build/teste independente foi solicitado ao supervisor; resultado ainda não verificado.",
       "codeRecorded": true
     },
     {
       "name": "Ponte de runtime",
-      "state": "Hook nativo preparado; sem build",
-      "detail": "Hook de um segundo usa FPS suavizado, orçamento VRAM de texturas/vertex e RenderQualityPerformance. Suspende com AutoTune e snapshot ativo; só registra recomendação, sem aplicar perfil ou alterar settings.",
+      "state": "Fonte preparada; build pendente",
+      "detail": "Ponte e adapter de métricas continuam preparados em fonte. A chamada observadora usa dados do viewer; integração de aplicação de perfis ainda não está comprovada.",
       "codeRecorded": true
     },
     {
       "name": "Controlador nativo opt-in",
-      "state": "Núcleo C++ e regressões ampliados; adapter nativo pendente",
-      "detail": "Casos cobrem cinco perfis, AutoTune/fotografia, mudanças manuais, falhas de apply/restore e retry explícito. Build/CTest aguardam supervisor no runner privado; adapter/runtime ainda pendentes e escritas desligadas.",
+      "state": "Núcleo C++ registrado; build independente pendente",
+      "detail": "Guardas de edição manual, AutoTune, Photo Studio e recuperação estão cobertas por casos fonte. O commit mais recente corrige sintaxe do teste; execução GCC/Clang/CTest não foi verificada independentemente. Backend nativo permanece pendente e sem escritas habilitadas.",
       "codeRecorded": true
     },
     {
@@ -95,8 +95,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — compilação não confirmada.",
-    "tests": "Regressões de parser CPU Linux, AutoTune durante restauração e edição manual após falha preparadas. Aguardando execução GCC/Clang com CTest no ambiente privado do supervisor.",
+    "compilationErrors": "Não coletados nesta sessão; o resultado relatado ainda não veio acompanhado de saída de build.",
+    "tests": "Commit do teste gráfico relata aprovação em GCC Release e Clang Debug, mas sem status check, workflow ou output anexado. Conjunto CMake/Ninja/CTest para os alvos independentes aguarda resultado verificável do supervisor.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -117,22 +117,26 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Snapshot V128 atualizado no branch main. O acesso HTTPS ao endpoint GitHub Pages ainda não está confirmado pelo verificador externo.",
+    "publicationStatus": "Snapshot sanitizado V129 atualizado em main. Acesso HTTPS/Pages da revisão ainda não foi confirmado pelo verificador externo.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "Handoff privado aponta para o commit de código e comandos GCC/Clang + CMake/Ninja/CTest. O supervisor deverá executar após confirmar custo zero; esta sessão não observa o ambiente nem iniciou runner.",
+    "message": "Nenhum serviço pago ou runner foi iniciado por esta sessão. Handoff privado pede confirmação de custo R$0 antes do build; resultado e disponibilidade do ambiente supervisor ainda não verificados aqui.",
     "siteChecks": {
-      "at": "2026-11-29T20:55:05Z",
+      "at": "2026-11-29T21:45:48Z",
       "status": "inconclusive",
       "unauthenticated": null,
       "checks": [
-        "Fonte pública main: mensagem de retorno V124 fixada, mensagem original para Mary, coração animado e consulta do status a cada 60 segundos foram confirmados.",
-        "A tentativa HTTPS externa para a página e status.json retornou inacessível nesta ferramenta; deploy e acesso anônimo do snapshot V126 não estão confirmados."
+        "JSON do branch main foi atualizado; mensagens V124 e Mary são mantidas no index.html.",
+        "Não foi possível confirmar a revisão entregue pelo endpoint público de GitHub Pages por HTTPS nesta ferramenta."
       ]
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T21:45:48Z",
+      "message": "V129: correção sintática do teste gráfico confirmada no código; CTest reportado no título do commit ainda sem evidência independente. Conjunto CMake/CTest encaminhado privadamente para validação."
+    },
     {
       "at": "2026-11-29T21:25:23Z",
       "message": "V128: parser Linux de CPU passou a rejeitar tokens finais inválidos/overflow; regressões do controlador preparadas, sem execução."
@@ -190,7 +194,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T21:25:23Z",
+  "lastActivityAt": "2026-11-29T21:45:48Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
