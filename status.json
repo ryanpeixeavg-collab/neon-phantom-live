@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T19:00:44Z",
-  "snapshotNote": "V120: round-trip do nonce confirmado no GitHub; identidade OpenAI e despacho automatico nao verificados; viewer sem build/teste.",
+  "updatedAt": "2026-11-29T19:09:43Z",
+  "snapshotNote": "V120: GitHub round-trip confirmado; adaptador nativo de FPS e estimativa de VRAM adicionado ao overlay; sem build/teste ou hook no frame loop.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Handshake GitHub confirmado; viewer sem build",
-    "detail": "A resposta ao desafio foi verificada no commit da branch privada. Isso confirma a troca pelo GitHub; identidade da conta OpenAI e despacho automatico nao foram verificados. Integracao ao runtime oficial, compilacao e testes do viewer continuam pendentes."
+    "title": "Adaptador Second Life adicionado; sem build",
+    "detail": "Adapter lê gFPSClamped e a estimativa oficial do orçamento de texturas/vertex. O overlay CMake inclui o source no alvo secondlife-bin; ainda não há chamada no frame loop nem aplicação de perfis. Testes adicionados, não executados."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Handshake do GitHub confirmado. Identidade da conta OpenAI e despacho automatico nao verificados. O viewer continua sem build/teste; atividade humana ao vivo nao confirmada.",
+    "message": "Handshake GitHub confirmado. Adapter e correção para estouro de orçamento VRAM registrados; sem build/teste, frame-loop hook ou atividade humana ao vivo confirmados.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 90,
-    "note": "90 commits verificados na branch privada por comparação com main, no snapshot V120."
+    "count": 102,
+    "note": "102 commits verificados por comparação com main, incluindo os checkpoints e o snapshot V120."
   },
   "modules": [
     {
@@ -35,14 +35,14 @@
     },
     {
       "name": "Ponte de runtime",
-      "state": "Hardening registrado; nao compilado",
-      "detail": "Descarta metricas nativas ou do renderer fora do intervalo e contadores RAM inconsistentes. Checks adicionados, nao executados; hook nativo do viewer permanece pendente.",
+      "state": "Adapter Second Life adicionado; sem build",
+      "detail": "Lê FPS suavizado e estimativa de uso relativo ao orçamento de texturas/vertex do viewer; valores acima de 100% contam como pressão. Ainda sem frame-loop hook, integração da UI ou testes executados.",
       "codeRecorded": true
     },
     {
       "name": "Overlay CMake Second Life",
-      "state": "Preparado; não compilado",
-      "detail": "CMAKE_PROJECT_INCLUDE opcional liga phantom_runtime_bridge ao alvo secondlife-bin; fixture adicionada. A source oficial completa, chamadas de runtime e UI ainda não estão integradas.",
+      "state": "Adapter incluído no alvo; não compilado",
+      "detail": "Overlay liga phantom_runtime_bridge e inclui o source adapter no alvo secondlife-bin. A source oficial não está no branch privado e o build segue pendente.",
       "codeRecorded": true
     },
     {
@@ -88,10 +88,10 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Nao coletados — nenhum build do viewer foi executado.",
-    "tests": "Checks de metricas invalidas adicionados ao C++; nao executados.",
+    "compilationErrors": "Nao coletados — o codigo V119 nao foi compilado.",
+    "tests": "Checks para metricas invalidas adicionados ao C++; nao executados.",
     "benchmarks": "Não executados.",
-    "releaseArtifacts": "Executáveis, instaladores e atualizador não gerados.",
+    "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
     "errorCount": 0
   },
@@ -110,11 +110,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; status V120 atualizado com contagem verificada, deploy desta revisao pendente de validacao.",
+    "publicationStatus": "GitHub Pages ativo; status V120 atualizado com 102 commits verificados, deploy desta revisão pendente de validação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
-    "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
-    "message": "O workflow publico valida somente o dashboard e nao busca nem compila codigo privado. O round-trip do nonce foi confirmado no GitHub; identidade OpenAI e despacho automatico nao. Build/test do viewer aguarda runner privado com custo zero confirmado.",
+    "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
+    "message": "O workflow publico valida somente o dashboard; nao busca nem compila codigo privado. O round-trip do nonce no GitHub foi confirmado, mas a identidade OpenAI e o despacho automatico nao. Build/test do viewer permanece pendente de runner privado com custo zero confirmado.",
     "siteChecks": {
       "at": "2026-11-29T18:34:04Z",
       "status": "passed",
@@ -125,34 +125,26 @@
         "HTML viewport",
         "CSS responsivo",
         "refresh de 60 segundos",
-        "aviso fixado e mensagem para Mary"
+        "aviso para Mary"
       ]
     }
   },
   "events": [
     {
-      "at": "2026-11-29T18:57:42Z",
-      "message": "V120: resposta ao desafio verificada no GitHub; identidade OpenAI e despacho automatico continuam sem validacao."
+      "at": "2026-11-29T19:09:43Z",
+      "message": "V120: adapter oficial de FPS/estimativa de VRAM e correção de pressão acima do orçamento registrados; sem build/teste ou hook no frame loop."
     },
     {
-      "at": "2026-11-29T18:41:59Z",
-      "message": "V119: fila de integração e validação confirmada; status público sincronizado com snapshot sanitizado de 84 commits, sem build/teste."
+      "at": "2026-11-29T18:57:04Z",
+      "message": "V120: resposta ao desafio verificada no head da branch privada; identidade OpenAI e despacho automatico continuam sem validacao."
     },
     {
-      "at": "2026-11-29T18:36:02Z",
-      "message": "V119: status sanitizado atualizado; workflow publico sem acesso a fonte privada; checks do dashboard passaram."
+      "at": "2026-11-29T18:39:51Z",
+      "message": "V119: fila priorizada de integracao, validacao, Photo Studio e multiplataforma registrada; sem compilacao."
     },
     {
-      "at": "2026-11-29T08:49:42Z",
-      "message": "V117: status interno sincronizado com o checkpoint privado; troca autenticada entre contas permanece pendente."
-    },
-    {
-      "at": "2026-11-29T08:17:48Z",
-      "message": "Overlay CMake para secondlife-bin e fixture de integração registrados; build/test ainda pendentes."
-    },
-    {
-      "at": "2026-11-29T08:14:38Z",
-      "message": "Smoke test anônimo via HTTPS aprovou site, JSON, CSS/JavaScript, responsividade declarada, refresh e aviso permanente."
+      "at": "2026-11-29T08:49:12Z",
+      "message": "V117: protocolo privado da ponte preparado; handshake entre contas pendente. Deploy do painel e smoke test HTTPS anonimo passaram."
     },
     {
       "at": "2026-11-29T08:17:48Z",
@@ -169,12 +161,20 @@
     {
       "at": "2026-11-29T06:43:37Z",
       "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
+    },
+    {
+      "at": "2026-11-29T06:37:55Z",
+      "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
+    },
+    {
+      "at": "2026-11-29T06:36:00Z",
+      "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T18:41:59Z",
+  "lastActivityAt": "2026-11-29T18:39:51Z",
   "fileSnapshot": {
-    "count": 44,
-    "sourceCount": 19,
-    "note": "44 arquivos rastreados no branch privado; nenhum codigo privado foi copiado para o repositorio publico."
+    "count": 46,
+    "sourceCount": 21,
+    "note": "46 arquivos no snapshot, incluindo 21 em src/ e modules/; nenhum código privado foi copiado ao site público."
   }
 }
