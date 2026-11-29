@@ -1,6 +1,11 @@
 name: Validate sanitized viewer snapshot
 
 on:
+  workflow_run:
+    workflows:
+      - pages build and deployment
+    types:
+      - completed
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
