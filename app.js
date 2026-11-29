@@ -159,7 +159,7 @@
       building: { className: "is-building", label: "COMPILAÇÃO EM ANDAMENTO", fallback: "Uma compilação está registrada como em andamento." },
       waiting: { className: "is-waiting", label: "AGUARDANDO RECURSOS / AUTORIZAÇÃO", fallback: "Aguardando recurso ou autorização confirmada." },
       error: { className: "is-error", label: "ERRO / BLOQUEIO TÉCNICO", fallback: "Um erro ou bloqueio técnico foi registrado." },
-      idle: { className: "is-idle", label: "SEM ATIVIDADE RECENTE CONFIRMADA", fallback: "Não há atividade recente confirmada." }
+      idle: { className: "is-idle", label: "SEM ATIVIDADE AO VIVO CONFIRMADA", fallback: "Não há atividade recente confirmada." }
     };
     const developerState = states[state];
     indicator.classList.remove("is-loading", "is-active", "is-building", "is-waiting", "is-error", "is-idle");
