@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T20:34:03Z",
-  "snapshotNote": "V125: controlador opt-in de perfis e testes unitários preparados; sem backend nativo integrado, build ou execução dos testes. Publicação V124 continua sem validação do endpoint externo.",
+  "updatedAt": "2026-11-29T20:55:05Z",
+  "snapshotNote": "V126: núcleo opt-in teve salvaguardas de ownership e falha reforçadas; testes foram atualizados, porém build/CTest não executados. Backend nativo e chamada no runtime continuam pendentes. Acesso ao endpoint público não foi confirmado.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Núcleo do controlador opt-in preparado; backend pendente",
-    "detail": "Adicionado núcleo C++ desligado por padrão, com porta para propriedade das configurações, detecção de alterações manuais, restauração condicionada e guardas para AutoTune/fotografia. Mapeamento dos cinco perfis aos níveis oficiais preparado. O adaptador LLFeatureManager e a chamada no runtime ainda não foram implementados; CMake/build/CTest não executados."
+    "title": "Controlador opt-in: salvaguardas reforçadas; backend pendente",
+    "detail": "V126 reforçou a liberação de ownership ao detectar mudanças manuais e desarmou novas tentativas após falha transacional até opt-in explícito. Casos de regressão foram adicionados ao código de teste, mas não executados. O adapter nativo e a chamada no runtime Second Life não foram implementados; build e CTest permanecem pendentes."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "V125: núcleo do controlador e verificações unitárias foram registrados no branch privado. Ainda não foram compilados nem executados; o painel não confirma atividade humana em tempo real.",
+    "message": "V126: alterações de segurança do controlador foram registradas no branch privado; testes atualizados não foram executados. O painel não confirma atividade humana em tempo real.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
@@ -42,8 +42,8 @@
     },
     {
       "name": "Controlador nativo opt-in",
-      "state": "Núcleo C++ preparado; adaptador nativo pendente",
-      "detail": "Desligado por padrão. Porta exige captura dos settings alterados, detecção de mudança manual, restauração apenas enquanto houver propriedade, e proteção de AutoTune/Photo Studio. Testes unitários adicionados, não executados; ainda não conectado ao runtime Second Life.",
+      "state": "Núcleo C++ atualizado; adaptador nativo pendente",
+      "detail": "Desligado por padrão. Mudança manual libera ownership sem restaurar sobre a escolha do usuário; falha transacional desarma novas tentativas até opt-in explícito. Casos de teste foram atualizados, não executados. Ainda não conectado ao runtime Second Life.",
       "codeRecorded": true
     },
     {
@@ -95,8 +95,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — build V125 não executado.",
-    "tests": "Testes de política, ownership e mapeamento preparados no branch privado; CTest não executado.",
+    "compilationErrors": "Não coletados — build V126 não executado.",
+    "tests": "Casos de regressão V126 atualizados; CTest não executado.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -117,22 +117,26 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Fonte V124 e snapshot V125 registrados em main. O verificador externo não conseguiu abrir o endpoint GitHub Pages; publicação desta revisão e acesso anônimo permanecem sem confirmação.",
+    "publicationStatus": "Snapshot V126 atualizado no branch main do repositório público. O verificador externo não conseguiu abrir a página GitHub Pages nem status.json; deploy desta revisão e acesso anônimo permanecem sem confirmação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "Nenhum serviço pago foi iniciado. Codex Cloud não está disponível para o plano atual. GitHub Actions/Codespaces têm cotas incluídas, porém quota restante e proteção de gasto da conta não foram verificadas; nenhum runner foi iniciado.",
+    "message": "Nenhum serviço pago foi iniciado. Codex Cloud não está disponível no plano atual. Quota restante e hard stop de Actions/Codespaces não foram verificados; nenhum runner foi iniciado.",
     "siteChecks": {
-      "at": "2026-11-29T20:28:13Z",
+      "at": "2026-11-29T20:55:05Z",
       "status": "inconclusive",
       "unauthenticated": null,
       "checks": [
-        "Página e status.json do GitHub Pages solicitados por HTTPS ao verificador externo; o endpoint retornou inacessível nesta ferramenta.",
-        "Conteúdo e JSON no branch main foram verificados separadamente; isso não confirma o deploy nem o acesso público."
+        "Fonte pública main: mensagem de retorno V124 fixada, mensagem original para Mary, coração animado e consulta do status a cada 60 segundos foram confirmados.",
+        "A tentativa HTTPS externa para a página e status.json retornou inacessível nesta ferramenta; deploy e acesso anônimo do snapshot V126 não estão confirmados."
       ]
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T20:55:05Z",
+      "message": "V126: salvaguardas do controlador opt-in reforçadas e regressões preparadas; runtime nativo, compilação e testes permanecem pendentes."
+    },
     {
       "at": "2026-11-29T20:23:14Z",
       "message": "V125: núcleo opt-in de controle de perfis, guardas de ownership e testes unitários preparados no branch privado; build e CTest ainda não executados."
@@ -174,7 +178,7 @@
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T20:23:14Z",
+  "lastActivityAt": "2026-11-29T20:55:05Z",
   "fileSnapshot": {
     "count": 49,
     "sourceCount": 17,
