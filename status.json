@@ -1,44 +1,50 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T20:01:30.887Z",
-  "snapshotNote": "V124: retorno do desenvolvedor e retomada do projeto informados pelo titular; o painel não representa atividade em tempo real.",
+  "updatedAt": "2026-11-29T20:28:13Z",
+  "snapshotNote": "V125: controlador opt-in de perfis e testes unitários preparados; sem backend nativo integrado, build ou execução dos testes. Publicação V124 continua sem validação do endpoint externo.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Hook de runtime preparado; sem build",
-    "detail": "Patch V121 para LLAppViewer::doFrame preparado contra secondlife/viewer cf5868712b8a6cad93f7bdca550206a318f6c7fa. O observador lê o preset RenderQualityPerformance, FPS suavizado e estimativa do orçamento VRAM de texturas/vertex; pausa com AutoTune ou snapshot ativo. Só registra recomendações e não altera configurações manuais. Patch ainda não aplicado/compilado; CTest não executado."
+    "title": "Núcleo do controlador opt-in preparado; backend pendente",
+    "detail": "Adicionado núcleo C++ desligado por padrão, com porta para propriedade das configurações, detecção de alterações manuais, restauração condicionada e guardas para AutoTune/fotografia. Mapeamento dos cinco perfis aos níveis oficiais preparado. O adaptador LLFeatureManager e a chamada no runtime ainda não foram implementados; CMake/build/CTest não executados."
   },
   "developer": {
     "activityConfirmed": false,
     "returnReportedByOwner": true,
-    "message": "O titular informou o retorno e a retomada do desenvolvimento. Este indicador não confirma presença humana nem atividade em tempo real.",
+    "message": "V125: núcleo do controlador e verificações unitárias foram registrados no branch privado. Ainda não foram compilados nem executados; o painel não confirma atividade humana em tempo real.",
     "status": "reported_return",
     "waitingForAuthorization": false
   },
   "commitSnapshot": {
-    "count": 116,
-    "asOfHead": "2e19125a9f11bdcd13148f53124f4319c4cc7d42",
-    "note": "116 commits ahead of main, verificados por comparação no GitHub até o head do resultado V121. O commit subsequente deste snapshot fica fora da contagem."
+    "count": 133,
+    "asOfHead": "a1f914f864d3c6f5e8c52d96ccb663d03caacb1a",
+    "note": "133 commits à frente de main, verificados por comparação do GitHub neste checkpoint. A contagem inclui documentação, registros da ponte, código e testes; não representa 133 funcionalidades concluídas."
   },
   "modules": [
     {
       "name": "Política dos cinco perfis",
       "state": "Código registrado",
-      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Os sete níveis nativos foram mapeados para intent read-only; sem aplicação de configuração gráfica.",
+      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Mapeamento canônico para níveis oficiais 0, 1, 3, 5 e 6 preparado; os níveis ainda não são aplicados no viewer.",
       "codeRecorded": true
     },
     {
       "name": "Telemetria de sistema",
       "state": "Código registrado",
-      "detail": "CPU e RAM para Windows, Linux e macOS. GPU, VRAM e FPS permanecem indisponíveis neste sampler.",
+      "detail": "CPU e RAM em fonte para Windows, Linux e macOS. FPS do viewer e estimativa de orçamento VRAM por texturas/vertex estão disponíveis no adaptador; GPU utilization e VRAM total do sistema seguem indisponíveis.",
       "codeRecorded": true
     },
     {
       "name": "Ponte de runtime",
       "state": "Hook nativo preparado; sem build",
       "detail": "Hook de um segundo usa FPS suavizado, orçamento VRAM de texturas/vertex e RenderQualityPerformance. Suspende com AutoTune e snapshot ativo; só registra recomendação, sem aplicar perfil ou alterar settings.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Controlador nativo opt-in",
+      "state": "Núcleo C++ preparado; adaptador nativo pendente",
+      "detail": "Desligado por padrão. Porta exige captura dos settings alterados, detecção de mudança manual, restauração apenas enquanto houver propriedade, e proteção de AutoTune/Photo Studio. Testes unitários adicionados, não executados; ainda não conectado ao runtime Second Life.",
       "codeRecorded": true
     },
     {
@@ -68,7 +74,7 @@
     {
       "name": "Controlador V74 de referência",
       "state": "Fonte C++ registrada; não compilada",
-      "detail": "Transcript original preservado em Markdown; controlador extraído para C++, alvo CMake e guardas de recuperação durante AutoTune adicionados. Ainda não integrado ao viewer."
+      "detail": "Fonte C++ registrada, alvo CMake e guardas de recuperação adicionados. Ainda não integrado ao viewer, compilado ou testado."
     }
   ],
   "platforms": [
@@ -90,8 +96,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Não coletados — CMake/build V121 não executados.",
-    "tests": "Testes C++ existentes não executados; nenhum CTest autorizado em runner privado com custo zero verificado.",
+    "compilationErrors": "Não coletados — build V125 não executado.",
+    "tests": "Testes de política, ownership e mapeamento preparados no branch privado; CTest não executado.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -112,21 +118,26 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; atualização V124 enviada ao branch main e aguardando verificação pública desta revisão.",
+    "publicationStatus": "Fonte V124 e snapshot V125 registrados em main. O verificador externo não conseguiu abrir o endpoint GitHub Pages; publicação desta revisão e acesso anônimo permanecem sem confirmação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "O painel recebe somente status sanitizado. V121: patch de observação runtime preparado; nenhuma configuração de gráficos é escrita. Sem runner remoto privado com custo zero verificado; build/teste pendente.",
+    "message": "Nenhum serviço pago foi iniciado. Codex Cloud não está disponível para o plano atual. GitHub Actions/Codespaces têm cotas incluídas, porém quota restante e proteção de gasto da conta não foram verificadas; nenhum runner foi iniciado.",
     "siteChecks": {
-      "at": "2026-11-29T20:01:30.887Z",
-      "status": "pending",
-      "unauthenticated": false,
+      "at": "2026-11-29T20:28:13Z",
+      "status": "inconclusive",
+      "unauthenticated": null,
       "checks": [
-        "Revisão V124 enviada; validação pública ainda pendente."
+        "Página e status.json do GitHub Pages solicitados por HTTPS ao verificador externo; o endpoint retornou inacessível nesta ferramenta.",
+        "Conteúdo e JSON no branch main foram verificados separadamente; isso não confirma o deploy nem o acesso público."
       ]
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T20:23:14Z",
+      "message": "V125: núcleo opt-in de controle de perfis, guardas de ownership e testes unitários preparados no branch privado; build e CTest ainda não executados."
+    },
     {
       "at": "2026-11-29T20:01:30.887Z",
       "message": "V124: retorno e retomada do desenvolvimento informados pelo titular; mensagem atualizada no painel. Sem confirmação de atividade em tempo real."
@@ -162,16 +173,12 @@
     {
       "at": "2026-11-29T07:17:24Z",
       "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
-    },
-    {
-      "at": "2026-11-29T06:43:37Z",
-      "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
     }
   ],
-  "lastActivityAt": "2026-11-29T19:45:23Z",
+  "lastActivityAt": "2026-11-29T20:23:14Z",
   "fileSnapshot": {
-    "count": 47,
-    "sourceCount": 21,
-    "note": "47 arquivos rastreados no snapshot; inclui o patch privado de integração, sem copiar a base oficial ou código privado ao painel."
+    "count": 49,
+    "sourceCount": 17,
+    "note": "49 arquivos rastreados no branch privado; 17 extensões C/C++ contadas na árvore do GitHub. A contagem inclui arquivos da ponte e documentação e não indica conclusão do produto."
   }
 }
