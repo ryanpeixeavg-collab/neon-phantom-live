@@ -1,15 +1,9 @@
-name: Validate sanitized viewer snapshot
+name: Validate public dashboard
 
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
-    inputs:
-      force:
-        description: Re-run the private component build for the current snapshot
-        required: false
-        type: boolean
-        default: false
   push:
     branches:
       - main
@@ -19,306 +13,85 @@ on:
 
 permissions:
   actions: read
-  contents: write
+  contents: read
 
 concurrency:
-  group: sanitized-status-sync
+  group: public-dashboard-validation
   cancel-in-progress: false
 
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
-      - name: Check the public site and validate private components safely
+      - name: Check deployed public dashboard
         env:
           GH_TOKEN: ${{ github.token }}
-          PRIVATE_TOKEN: ${{ secrets.PHANTON_PRIVATE_STATUS_READ_TOKEN }}
-          PRIVATE_REPO: ${{ secrets.PHANTON_PRIVATE_STATUS_REPOSITORY }}
-          PRIVATE_REF: ${{ secrets.PHANTON_PRIVATE_STATUS_REF }}
           PUBLIC_REPOSITORY: ${{ github.repository }}
-          FORCE_RUN: ${{ github.event.inputs.force || 'false' }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
           python3 - <<'PY'
-          import base64
-          import hashlib
           import json
           import os
           import re
-          import subprocess
           import sys
-          import tempfile
           import time
-          import urllib.error
-          import urllib.parse
           import urllib.request
-          from pathlib import PurePosixPath
 
-          API = "https://api.github.com"
-          PUBLIC_REPO = os.environ["PUBLIC_REPOSITORY"]
-          PUBLIC_TOKEN = os.environ["GH_TOKEN"]
-          PRIVATE_REPO = os.environ.get("PRIVATE_REPO", "").strip()
-          PRIVATE_REF = os.environ.get("PRIVATE_REF", "").strip()
-          PRIVATE_TOKEN = os.environ.get("PRIVATE_TOKEN", "").strip()
-          FORCE_RUN = os.environ.get("FORCE_RUN") == "true"
-          OWNER, REPO_NAME = PUBLIC_REPO.split("/", 1)
-          SITE_URL = f"https://{OWNER}.github.io/{REPO_NAME}/"
+          api = "https://api.github.com"
+          public_repo = os.environ["PUBLIC_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          owner, name = public_repo.split("/", 1)
+          site = f"https://{owner}.github.io/{name}/"
 
-          def request(url, token=None, method="GET", payload=None):
-              data = None if payload is None else json.dumps(payload).encode("utf-8")
-              headers = {"User-Agent": "neon-phantom-public-validator", "Accept": "application/vnd.github+json"}
-              if token:
-                  headers["Authorization"] = "Bearer " + token
-                  headers["X-GitHub-Api-Version"] = "2022-11-28"
-              if data is not None:
-                  headers["Content-Type"] = "application/json"
-              req = urllib.request.Request(url, data=data, method=method, headers=headers)
-              with urllib.request.urlopen(req, timeout=25) as response:
-                  return response.read(), response.status
+          def request(url, headers=None):
+              req = urllib.request.Request(url, headers=headers or {})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  return response.read()
 
-          def api(method, path, token, payload=None):
-              raw, _ = request(API + "/" + path.lstrip("/"), token, method, payload)
-              return json.loads(raw.decode("utf-8"))
-
-          def wait_for_pages_deployment():
-              head_sha = os.environ.get("GITHUB_SHA", "")
-              if not head_sha:
+          def wait_for_pages():
+              sha = os.environ.get("GITHUB_SHA", "")
+              if not sha:
                   return False
-              runs_path = f"repos/{PUBLIC_REPO}/actions/runs?per_page=100"
+              headers = {
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": "Bearer " + token,
+                  "X-GitHub-Api-Version": "2022-11-28",
+              }
               for _ in range(36):
-                  run_list = api("GET", runs_path, PUBLIC_TOKEN)
-                  matching = next(
-                      (
-                          run for run in run_list.get("workflow_runs", [])
-                          if run.get("head_sha") == head_sha
-                          and run.get("name") == "pages build and deployment"
-                      ),
-                      None,
-                  )
-                  if matching and matching.get("status") == "completed":
-                      if matching.get("conclusion") != "success":
-                          return False
-                      time.sleep(5)
-                      return True
+                  runs = json.loads(request(
+                      f"{api}/repos/{public_repo}/actions/runs?per_page=100",
+                      headers,
+                  ).decode("utf-8")).get("workflow_runs", [])
+                  run = next((item for item in runs
+                              if item.get("head_sha") == sha
+                              and item.get("name") == "pages build and deployment"), None)
+                  if run and run.get("status") == "completed":
+                      return run.get("conclusion") == "success"
                   time.sleep(5)
               return False
 
-          def check_site():
-              # Requests deliberately carry no authentication header.
-              html_raw, _ = request(SITE_URL)
-              status_raw, _ = request(SITE_URL + "status.json")
-              js_raw, _ = request(SITE_URL + "app.js")
-              css_raw, _ = request(SITE_URL + "styles.css")
-              html = html_raw.decode("utf-8")
-              js = js_raw.decode("utf-8")
-              css = css_raw.decode("utf-8")
-              status = json.loads(status_raw.decode("utf-8"))
+          try:
+              if not wait_for_pages():
+                  raise RuntimeError("Pages deployment")
+              html = request(site).decode("utf-8")
+              status = json.loads(request(site + "status.json").decode("utf-8"))
+              app = request(site + "app.js").decode("utf-8")
+              css = request(site + "styles.css").decode("utf-8")
               checks = {
-                  "https": SITE_URL.startswith("https://"),
+                  "https": site.startswith("https://"),
                   "status_schema": status.get("schemaVersion") == 1,
                   "viewport": 'name="viewport"' in html,
                   "responsive_css": "@media" in css,
-                  "refresh_60s": bool(re.search(r"setInterval\s*\(\s*refresh\s*,\s*60_000\s*\)", js)),
-                  "pinned_mary_message": "Mary, meu amor" in html and "TEMPORARIAMENTE AUSENTE" in html,
+                  "refresh_60s": bool(re.search(
+                      r"setInterval\\s*\\(\\s*refresh\\s*,\\s*60_000\\s*\\)", app)),
+                  "pinned_mary_notice": "Mary, meu amor" in html
+                      and "TEMPORARIAMENTE AUSENTE" in html,
               }
               if not all(checks.values()):
-                  raise RuntimeError("site check")
-              return len(checks)
-
-          try:
-              if not wait_for_pages_deployment():
-                  raise RuntimeError("pages deployment")
-              check_count = check_site()
-              print(f"Latest Pages deployment and anonymous HTTPS smoke check passed ({check_count} checks).")
+                  raise RuntimeError("public site validation")
+              print(f"Latest Pages deploy and anonymous HTTPS check passed ({len(checks)} checks).")
           except Exception:
-              print("Latest Pages deployment or anonymous HTTPS smoke check failed; response details were suppressed.")
-              sys.exit(1)
-
-          if not (PRIVATE_REPO and PRIVATE_REF and PRIVATE_TOKEN):
-              print("Private build skipped safely: configure the repository, ref, and read-only token Actions secrets.")
-              sys.exit(0)
-
-          if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", PRIVATE_REPO):
-              print("Private build skipped safely: repository secret format is invalid.")
-              sys.exit(0)
-
-          try:
-              ref_path = urllib.parse.quote(PRIVATE_REF, safe="")
-              branch = api("GET", f"repos/{PRIVATE_REPO}/branches/{ref_path}", PRIVATE_TOKEN)
-              source_head = branch["commit"]["sha"]
-              snapshot = hashlib.sha256(source_head.encode("ascii")).hexdigest()
-
-              public_path = f"repos/{PUBLIC_REPO}/contents/status.json?ref=main"
-              current_file = api("GET", public_path, PUBLIC_TOKEN)
-              current_bytes = base64.b64decode(current_file["content"])
-              public_status = json.loads(current_bytes.decode("utf-8"))
-              old_validation = public_status.get("validation", {})
-              if not FORCE_RUN and old_validation.get("checkedSnapshot") == snapshot:
-                  print("Private component snapshot already has a recorded build result.")
-                  sys.exit(0)
-
-              tree = api(
-                  "GET",
-                  f"repos/{PRIVATE_REPO}/git/trees/{source_head}?recursive=1",
-                  PRIVATE_TOKEN,
-              )
-              if tree.get("truncated"):
-                  raise RuntimeError("tree")
-              relevant_prefixes = ("modules/", "src/", "integration/secondlife/overlay-smoke/")
-              relevant_root_files = {"CMakeLists.txt", "cmake/PhantomViewerOverlay.cmake"}
-              allowed_names = {"CMakeLists.txt"}
-              allowed_suffixes = {".cmake", ".cpp", ".cc", ".cxx", ".h", ".hpp"}
-              entries = []
-              for item in tree.get("tree", []):
-                  path = item.get("path", "")
-                  if item.get("type") != "blob":
-                      continue
-                  if path not in relevant_root_files and not path.startswith(relevant_prefixes):
-                      continue
-                  if path.rsplit("/", 1)[-1] not in allowed_names and PurePosixPath(path).suffix not in allowed_suffixes:
-                      continue
-                  safe_path = PurePosixPath(path)
-                  if safe_path.is_absolute() or ".." in safe_path.parts:
-                      raise RuntimeError("path")
-                  entries.append(item)
-
-              phase = "source"
-              result_state = "error"
-              test_count = 0
-              try:
-                  with tempfile.TemporaryDirectory(prefix="np-private-build-") as temp_dir:
-                      temp = PurePosixPath(temp_dir)
-                      source_root = temp_dir + "/source"
-                      os.makedirs(source_root, exist_ok=True)
-                      for item in entries:
-                          blob = api("GET", f"repos/{PRIVATE_REPO}/git/blobs/{item['sha']}", PRIVATE_TOKEN)
-                          raw = base64.b64decode(blob["content"])
-                          if len(raw) > 5 * 1024 * 1024:
-                              raise RuntimeError("size")
-                          dest = os.path.join(source_root, *PurePosixPath(item["path"]).parts)
-                          os.makedirs(os.path.dirname(dest), exist_ok=True)
-                          with open(dest, "wb") as target:
-                              target.write(raw)
-
-                      def run_hidden(command, timeout=180):
-                          return subprocess.run(
-                              command,
-                              stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT,
-                              text=True,
-                              timeout=timeout,
-                              check=False,
-                          )
-
-                      root_build = os.path.join(temp_dir, "component-build")
-                      phase = "component_configure"
-                      run = run_hidden([
-                          "cmake", "-S", source_root, "-B", root_build,
-                          "-DBUILD_TESTING=ON", "-DCMAKE_BUILD_TYPE=Release",
-                      ])
-                      if run.returncode != 0:
-                          raise RuntimeError(phase)
-
-                      phase = "component_build"
-                      run = run_hidden(["cmake", "--build", root_build, "--parallel", "2"])
-                      if run.returncode != 0:
-                          raise RuntimeError(phase)
-
-                      phase = "component_tests"
-                      run = run_hidden(["ctest", "--test-dir", root_build, "--output-on-failure", "--no-tests=error"])
-                      if run.returncode != 0:
-                          raise RuntimeError(phase)
-                      match = re.search(r"out of\s+(\d+)\s+tests?\s+passed", run.stdout, re.IGNORECASE)
-                      test_count = int(match.group(1)) if match else 0
-
-                      phase = "overlay_configure"
-                      overlay_build = os.path.join(temp_dir, "overlay-build")
-                      fixture = os.path.join(source_root, "integration", "secondlife", "overlay-smoke")
-                      overlay = os.path.join(source_root, "cmake", "PhantomViewerOverlay.cmake")
-                      run = run_hidden([
-                          "cmake", "-S", fixture, "-B", overlay_build,
-                          "-DCMAKE_PROJECT_INCLUDE=" + overlay,
-                          "-DPHANTOM_COMPONENTS_ROOT=" + source_root,
-                          "-DBUILD_TESTING=OFF",
-                      ])
-                      if run.returncode != 0:
-                          raise RuntimeError(phase)
-
-                      phase = "overlay_build"
-                      run = run_hidden([
-                          "cmake", "--build", overlay_build,
-                          "--target", "secondlife-bin", "--parallel", "2",
-                      ])
-                      if run.returncode != 0:
-                          raise RuntimeError(phase)
-
-                      result_state = "passed"
-                      phase = "passed"
-              except Exception as exc:
-                  result_state = "error"
-                  if isinstance(exc, RuntimeError) and str(exc) in {
-                      "component_configure", "component_build", "component_tests",
-                      "overlay_configure", "overlay_build",
-                  }:
-                      phase = str(exc)
-                  elif phase not in {"source"}:
-                      phase = "runner_error"
-                  else:
-                      phase = "source_error"
-
-              import datetime
-              checked_at = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-              validation = public_status.setdefault("validation", {})
-              validation["status"] = result_state
-              validation["checkedAt"] = checked_at
-              validation["checkedSnapshot"] = snapshot
-              validation["failureStage"] = None if result_state == "passed" else phase
-              validation["buildsInProgress"] = 0
-              validation["errorCount"] = 0 if result_state == "passed" else 1
-              validation["compilationErrors"] = (
-                  "Nenhum erro de compilação registrado pelo runner."
-                  if result_state == "passed"
-                  else "Falha na etapa de validação; detalhes privados foram suprimidos."
-              )
-              validation["tests"] = (
-                  f"{test_count} testes C++ passaram; fixture de integração CMake compilada."
-                  if result_state == "passed"
-                  else "Validação falhou; nenhuma aprovação de teste foi registrada."
-              )
-              public_status["updatedAt"] = checked_at
-              public_status["developer"] = public_status.get("developer", {})
-              public_status["developer"]["activityConfirmed"] = False
-              public_status["developer"]["status"] = "idle" if result_state == "passed" else "error"
-              public_status["developer"]["message"] = (
-                  "Validação automatizada real concluída no runner público gratuito; presença humana não confirmada."
-                  if result_state == "passed"
-                  else "Validação automatizada encontrou um bloqueio; presença humana não confirmada."
-              )
-              events = public_status.get("events", [])
-              events.insert(0, {
-                  "at": checked_at,
-                  "message": (
-                      "Build remoto dos componentes e fixture CMake aprovados."
-                      if result_state == "passed"
-                      else "Build remoto tentou validar os componentes; falha registrada sem expor código ou diagnósticos."
-                  ),
-              })
-              public_status["events"] = events[:8]
-
-              output = (json.dumps(public_status, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-              payload = {
-                  "message": "Record sanitized remote component validation",
-                  "content": base64.b64encode(output).decode("ascii"),
-                  "sha": current_file["sha"],
-                  "branch": "main",
-              }
-              api("PUT", f"repos/{PUBLIC_REPO}/contents/status.json", PUBLIC_TOKEN, payload)
-              print("Sanitized component validation result recorded.")
-              if result_state != "passed":
-                  print("A validation stage failed; no private source or diagnostic output was published.")
-          except SystemExit:
-              raise
-          except Exception:
-              print("Validation could not complete; no private source or diagnostic output was published.")
+              print("Public Pages deployment or anonymous check failed; response details were suppressed.")
               sys.exit(1)
           PY
