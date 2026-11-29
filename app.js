@@ -151,10 +151,12 @@
     const isBuilding = Number(validation.buildsInProgress) > 0 ||
       validation.status === "building";
     const state = hasErrors ? "error" : isBuilding ? "building" :
+      developer.returnReportedByOwner === true ? "reported" :
       developer.activityConfirmed === true ? "active" :
       (developer.waitingForAuthorization === true || developer.status === "waiting")
         ? "waiting" : "idle";
     const states = {
+      reported: { className: "is-reported", label: "ONLINE · RETORNO INFORMADO", fallback: "O titular informou a retomada; este painel não confirma atividade em tempo real." },
       active: { className: "is-active", label: "DESENVOLVIMENTO CONFIRMADO", fallback: "Atividade de desenvolvimento confirmada." },
       building: { className: "is-building", label: "COMPILAÇÃO EM ANDAMENTO", fallback: "Uma compilação está registrada como em andamento." },
       waiting: { className: "is-waiting", label: "AGUARDANDO RECURSOS / AUTORIZAÇÃO", fallback: "Aguardando recurso ou autorização confirmada." },
@@ -162,7 +164,7 @@
       idle: { className: "is-idle", label: "SEM ATIVIDADE AO VIVO CONFIRMADA", fallback: "Não há atividade recente confirmada." }
     };
     const developerState = states[state];
-    indicator.classList.remove("is-loading", "is-active", "is-building", "is-waiting", "is-error", "is-idle");
+    indicator.classList.remove("is-loading", "is-active", "is-reported", "is-building", "is-waiting", "is-error", "is-idle");
     indicator.classList.add(developerState.className);
     setText("developer-label", developerState.label);
     setText("developer-message", developer.message || developerState.fallback);
