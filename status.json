@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T19:09:43Z",
-  "snapshotNote": "V120: GitHub round-trip confirmado; adaptador nativo de FPS e estimativa de VRAM adicionado ao overlay; sem build/teste ou hook no frame loop.",
+  "updatedAt": "2026-11-29T19:45:23Z",
+  "snapshotNote": "V121: observador do loop de frames preparado contra upstream fixado; lê o preset nativo e não altera configurações. Sem build/teste.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Adaptador Second Life adicionado; sem build",
-    "detail": "Adapter lê gFPSClamped e a estimativa oficial do orçamento de texturas/vertex. O overlay CMake inclui o source no alvo secondlife-bin; ainda não há chamada no frame loop nem aplicação de perfis. Testes adicionados, não executados."
+    "title": "Hook de runtime preparado; sem build",
+    "detail": "Patch V121 para LLAppViewer::doFrame preparado contra secondlife/viewer cf5868712b8a6cad93f7bdca550206a318f6c7fa. O observador lê o preset RenderQualityPerformance, FPS suavizado e estimativa do orçamento VRAM de texturas/vertex; pausa com AutoTune ou snapshot ativo. Só registra recomendações e não altera configurações manuais. Patch ainda não aplicado/compilado; CTest não executado."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Handshake GitHub confirmado. Adapter e correção para estouro de orçamento VRAM registrados; sem build/teste, frame-loop hook ou atividade humana ao vivo confirmados.",
+    "message": "V121 registrado no GitHub: patch nativo e leitura de preset preparados. Não há build/teste nem atividade humana ao vivo confirmados.",
     "status": "waiting",
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 102,
-    "note": "102 commits verificados por comparação com main, incluindo os checkpoints e o snapshot V120."
+    "count": 111,
+    "note": "111 commits da branch de recuperação à frente de main, verificados por comparação no GitHub."
   },
   "modules": [
     {
       "name": "Política dos cinco perfis",
       "state": "Código registrado",
-      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Sem aplicação nativa no renderer ou teste executado.",
+      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Os sete níveis nativos foram mapeados para intent read-only; sem aplicação de configuração gráfica.",
       "codeRecorded": true
     },
     {
@@ -35,14 +35,14 @@
     },
     {
       "name": "Ponte de runtime",
-      "state": "Adapter Second Life adicionado; sem build",
-      "detail": "Lê FPS suavizado e estimativa de uso relativo ao orçamento de texturas/vertex do viewer; valores acima de 100% contam como pressão. Ainda sem frame-loop hook, integração da UI ou testes executados.",
+      "state": "Hook nativo preparado; sem build",
+      "detail": "Hook de um segundo usa FPS suavizado, orçamento VRAM de texturas/vertex e RenderQualityPerformance. Suspende com AutoTune e snapshot ativo; só registra recomendação, sem aplicar perfil ou alterar settings.",
       "codeRecorded": true
     },
     {
       "name": "Overlay CMake Second Life",
-      "state": "Adapter incluído no alvo; não compilado",
-      "detail": "Overlay liga phantom_runtime_bridge e inclui o source adapter no alvo secondlife-bin. A source oficial não está no branch privado e o build segue pendente.",
+      "state": "Patch fixado integrado ao overlay; não validado",
+      "detail": "O overlay aplica o patch somente ao checkout oficial fixado; source context revisado, sem execução do CMake ou build.",
       "codeRecorded": true
     },
     {
@@ -88,8 +88,8 @@
   ],
   "validation": {
     "buildsInProgress": 0,
-    "compilationErrors": "Nao coletados — o codigo V119 nao foi compilado.",
-    "tests": "Checks para metricas invalidas adicionados ao C++; nao executados.",
+    "compilationErrors": "Não coletados — CMake/build V121 não executados.",
+    "tests": "Testes C++ existentes não executados; nenhum CTest autorizado em runner privado com custo zero verificado.",
     "benchmarks": "Não executados.",
     "releaseArtifacts": "Executável, instaladores e atualizador não gerados.",
     "status": "pending",
@@ -110,11 +110,11 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; status V120 atualizado com 102 commits verificados, deploy desta revisão pendente de validação.",
+    "publicationStatus": "GitHub Pages ativo; snapshot sanitizado V121 publicado no repositório, deploy e acesso anônimo desta revisão pendentes de validação.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets de repositório/ref e token read-only do titular.",
-    "message": "O workflow publico valida somente o dashboard; nao busca nem compila codigo privado. O round-trip do nonce no GitHub foi confirmado, mas a identidade OpenAI e o despacho automatico nao. Build/test do viewer permanece pendente de runner privado com custo zero confirmado.",
+    "message": "O painel recebe somente status sanitizado. V121: patch de observação runtime preparado; nenhuma configuração de gráficos é escrita. Sem runner remoto privado com custo zero verificado; build/teste pendente.",
     "siteChecks": {
       "at": "2026-11-29T18:34:04Z",
       "status": "passed",
@@ -130,6 +130,10 @@
     }
   },
   "events": [
+    {
+      "at": "2026-11-29T19:45:23Z",
+      "message": "V121: patch fixado para observação em LLAppViewer::doFrame preparado; usa preset nativo em modo read-only e respeita AutoTune/fotografia. Sem build/teste."
+    },
     {
       "at": "2026-11-29T19:09:43Z",
       "message": "V120: adapter oficial de FPS/estimativa de VRAM e correção de pressão acima do orçamento registrados; sem build/teste ou hook no frame loop."
@@ -165,16 +169,12 @@
     {
       "at": "2026-11-29T06:37:55Z",
       "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
-    },
-    {
-      "at": "2026-11-29T06:36:00Z",
-      "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T18:39:51Z",
+  "lastActivityAt": "2026-11-29T19:45:23Z",
   "fileSnapshot": {
-    "count": 46,
+    "count": 47,
     "sourceCount": 21,
-    "note": "46 arquivos no snapshot, incluindo 21 em src/ e modules/; nenhum código privado foi copiado ao site público."
+    "note": "47 arquivos rastreados no snapshot; inclui o patch privado de integração, sem copiar a base oficial ou código privado ao painel."
   }
 }
