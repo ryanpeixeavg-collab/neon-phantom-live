@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-29T06:43:37Z",
+  "snapshotNote": "Snapshot público sanitizado atualizado em 29/11/2026 às 03:43 BRT. A página consulta este JSON a cada 60 segundos; novas informações dependem de uma atualização e publicação. Atividade ao vivo não confirmada.",
+  "release": {
+    "passed": 0,
+    "total": 6
+  },
+  "stage": {
+    "title": "Controlador de referência preparado; publicação do painel pendente",
+    "detail": "O V74 foi extraído para uma unidade C++ e recebeu alvo CMake e proteção de AutoTune. Integração nativa, compilação e testes seguem pendentes; o site aguarda um repositório público isolado."
+  },
+  "developer": {
+    "activityConfirmed": false,
+    "message": "Último status confirmado: fonte do controlador V74 preparada e transcript original preservado. Nenhuma compilação ou execução de testes foi feita; programação ao vivo não está confirmada."
+  },
+  "commitSnapshot": {
+    "count": 51,
+    "note": "51 commits verificados no branch privado até 29/11/2026 06:43:37 UTC; este snapshot de status não está incluído."
+  },
+  "modules": [
+    {
+      "name": "Política dos cinco perfis",
+      "state": "Código registrado",
+      "detail": "Inclui POTATO, LIGHT, BALANCED, ULTRA e CINEMATIC. Sem aplicação nativa no renderer ou teste executado.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Telemetria de sistema",
+      "state": "Código registrado",
+      "detail": "CPU e RAM para Windows, Linux e macOS. GPU, VRAM e FPS permanecem indisponíveis neste sampler.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Ponte de runtime",
+      "state": "Código registrado",
+      "detail": "Combina CPU/RAM com FPS e VRAM somente quando o renderer fornece medições. Harness presente, não executado.",
+      "codeRecorded": true
+    },
+    {
+      "name": "Adaptive Core e Performance Governor",
+      "state": "Integração pendente",
+      "detail": "Nenhuma integração com o viewer foi comprovada neste snapshot.",
+      "codeRecorded": false
+    },
+    {
+      "name": "Texturas, cache e Photo Studio",
+      "state": "Pendente",
+      "detail": "A integração funcional ao viewer e os testes de estabilidade ainda não foram feitos.",
+      "codeRecorded": false
+    },
+    {
+      "name": "Interface XUI e loja FREE/VIP",
+      "state": "Pendente",
+      "detail": "Não implementadas nesta branch verificada.",
+      "codeRecorded": false
+    },
+    {
+      "name": "Controlador V74 de referência",
+      "state": "Fonte C++ registrada; não compilada",
+      "detail": "Transcript original preservado em Markdown; controlador extraído para C++, alvo CMake e guardas de recuperação durante AutoTune adicionados. Ainda não integrado ao viewer."
+    }
+  ],
+  "platforms": [
+    {
+      "name": "Windows 10/11 x64",
+      "state": "Código, sem build",
+      "detail": "Coleta de CPU/RAM em fonte; compilação ReleaseOS, executável e instalador não gerados."
+    },
+    {
+      "name": "Linux x86_64",
+      "state": "Código, sem teste",
+      "detail": "CPU/RAM e parser de /proc em fonte; harness C++17 não executado."
+    },
+    {
+      "name": "macOS Intel / Apple Silicon",
+      "state": "Código, sem build",
+      "detail": "CPU e estimativa marcada de RAM em fonte; compilação macOS não executada."
+    }
+  ],
+  "validation": {
+    "buildsInProgress": 0,
+    "compilationErrors": "Não coletados — nenhum build foi executado.",
+    "tests": "Harnesses presentes, incluindo o controlador V74; Debug e Release não executados.",
+    "benchmarks": "Não executados.",
+    "releaseArtifacts": "Executável, instalador, desinstalador e atualizador não gerados."
+  },
+  "products": [
+    {
+      "kind": "free",
+      "name": "PHANTON FREE",
+      "state": "Ainda não implementado",
+      "detail": "Nenhuma versão de produto final ou assinatura está disponível."
+    },
+    {
+      "kind": "vip",
+      "name": "PHANTON VIP",
+      "state": "Ainda não implementado",
+      "detail": "Photo Studio, loja e pagamentos não foram implementados; nenhuma cobrança foi configurada."
+    }
+  ],
+  "infrastructure": {
+    "publicationStatus": "Arquivos enviados; ativação do Pages pendente",
+    "paidServicesStarted": 0,
+    "billingVerified": false,
+    "message": "Repositório separado criado para o painel informativo. Ativação do Pages e validação pública pendentes. Nenhum serviço pago iniciado nesta operação."
+  },
+  "events": [
+    {
+      "at": "2026-11-29T06:43:37Z",
+      "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
+    },
+    {
+      "at": "2026-11-29T06:37:55Z",
+      "message": "CSP adicionada ao HTML para que a política de segurança acompanhe os quatro arquivos estáticos quando publicados; arquivos permanecem no repositório privado."
+    },
+    {
+      "at": "2026-11-29T06:36:00Z",
+      "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
+    },
+    {
+      "at": "2026-11-29T06:10:43Z",
+      "message": "Frontend público sanitizado, responsivo e snapshot de status registrados no branch privado; site ainda não publicado."
+    }
+  ]
+}
