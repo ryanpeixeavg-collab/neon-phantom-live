@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T08:43:18Z",
-  "snapshotNote": "V117: protocolo privado de comandos e checkpoints preparado; despacho automatico e troca entre contas ainda nao confirmados.",
+  "updatedAt": "2026-11-29T08:49:42Z",
+  "snapshotNote": "V117: protocolo privado de comandos/checkpoints preparado; handshake entre contas e despacho automatico continuam pendentes.",
   "release": {
     "passed": 0,
     "total": 6
@@ -17,8 +17,8 @@
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 67,
-    "note": "61 commits verificados no checkpoint V113 mais 6 commits de registro e validacao do protocolo V117."
+    "count": 69,
+    "note": "69 commits registrados no checkpoint V117; arquivos e contagem foram verificados no branch privado."
   },
   "modules": [
     {
@@ -110,7 +110,7 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "GitHub Pages ativo; smoke test HTTPS público aprovado sem autenticação.",
+    "publicationStatus": "GitHub Pages ativo; ultimo smoke test HTTPS anonimo passou em 6 checagens na revisao V117 anterior.",
     "paidServicesStarted": 0,
     "billingVerified": false,
     "syncAuthorization": "Aguardando secrets limitados de repositório, ref e token read-only.",
@@ -132,8 +132,8 @@
   },
   "events": [
     {
-      "at": "2026-11-29T08:43:18Z",
-      "message": "V117: protocolo privado e desafio de handshake preparados; nenhuma ponte automatica ou troca entre contas foi confirmada."
+      "at": "2026-11-29T08:49:42Z",
+      "message": "V117: status interno sincronizado com o checkpoint privado; troca autenticada entre contas permanece pendente."
     },
     {
       "at": "2026-11-29T08:17:48Z",
@@ -168,10 +168,10 @@
       "message": "Termos do GitHub Pages revisados: Free requer repositório público; nenhum repositório novo ou site foi criado."
     }
   ],
-  "lastActivityAt": "2026-11-29T08:43:18Z",
+  "lastActivityAt": "2026-11-29T08:49:42Z",
   "fileSnapshot": {
     "count": 44,
     "sourceCount": 19,
-    "note": "39 arquivos no checkpoint V113 mais os cinco arquivos privados de protocolo .ai-bridge."
+    "note": "44 arquivos rastreados, incluindo cinco arquivos privados .ai-bridge."
   }
 }
