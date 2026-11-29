@@ -21,6 +21,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PRIVATE_STATUS_READ_TOKEN: ${{ secrets.PHANTON_PRIVATE_STATUS_READ_TOKEN }}
+          PRIVATE_REPOSITORY: ${{ secrets.PHANTON_PRIVATE_STATUS_REPOSITORY }}
+          PRIVATE_REF: ${{ secrets.PHANTON_PRIVATE_STATUS_REF }}
           PUBLIC_REPOSITORY: ${{ github.repository }}
         run: |
           python3 - <<'PY'
@@ -34,14 +36,14 @@ jobs:
           import urllib.request
 
           API = "https://api.github.com"
-          PRIVATE_REPO = "ryanpeixeavg-collab/Phanton-Viewer"
-          PRIVATE_REF = "codex/v92-preserve-recovery"
+          PRIVATE_REPO = os.environ.get("PRIVATE_REPOSITORY", "").strip()
+          PRIVATE_REF = os.environ.get("PRIVATE_REF", "").strip()
           PUBLIC_REPO = os.environ["PUBLIC_REPOSITORY"]
           PRIVATE_TOKEN = os.environ.get("PRIVATE_STATUS_READ_TOKEN", "")
           PUBLIC_TOKEN = os.environ["GH_TOKEN"]
 
-          if not PRIVATE_TOKEN:
-              print("Skipped safely: add PHANTON_PRIVATE_STATUS_READ_TOKEN to this repository's Actions secrets.")
+          if not (PRIVATE_TOKEN and PRIVATE_REPO and PRIVATE_REF):
+              print("Skipped safely: configure the three limited Actions secrets required for private status sync.")
               sys.exit(0)
 
           def api(method, path, token, payload=None):
@@ -152,6 +154,19 @@ jobs:
               "sourceCount": source_files,
               "note": f"{len(files)} arquivos rastreados no branch privado, incluindo {source_files} em src/ e modules/.",
           }
+
+          public_current = api(
+              "GET",
+              "repos/" + PUBLIC_REPO + "/contents/status.json?ref=main",
+              PUBLIC_TOKEN,
+          )
+          public_status = json.loads(base64.b64decode(public_current["content"]).decode("utf-8"))
+          public_validation = public_status.get("validation", {})
+          if public_validation.get("checkedSnapshot"):
+              status["validation"] = {
+                  **status.get("validation", {}),
+                  **public_validation,
+              }
 
           infrastructure = status.get("infrastructure", {})
           infrastructure["publicationStatus"] = "GitHub Pages ativo; snapshot sincronizado"
