@@ -192,3 +192,20 @@ progress::-moz-progress-bar { border-radius: 8px; background: linear-gradient(90
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Live status colors are data-driven; no activity is inferred from page load. */
+.developer-indicator.is-building { color: var(--cyan); }
+.developer-indicator.is-building .pulse-dot { background: var(--cyan); color: var(--cyan); animation: pulse 1.4s ease-in-out infinite; }
+.developer-indicator.is-waiting { color: var(--amber); }
+.developer-indicator.is-waiting .pulse-dot { background: var(--amber); color: var(--amber); animation: pulse 1.6s ease-in-out infinite; }
+.developer-indicator.is-error { color: var(--red-soft); }
+.developer-indicator.is-error .pulse-dot { background: var(--red); color: var(--red); animation: none; }
+.developer-indicator.is-idle { color: var(--quiet); }
+.developer-indicator.is-idle .pulse-dot { background: var(--quiet); color: var(--quiet); animation: none; box-shadow: none; }
+.overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 800px) {
+  .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .overview-grid { grid-template-columns: 1fr; }
+}
