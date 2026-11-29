@@ -1,22 +1,23 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T06:43:37Z",
-  "snapshotNote": "Snapshot público sanitizado atualizado em 29/11/2026 às 03:43 BRT. A página consulta este JSON a cada 60 segundos; novas informações dependem de uma atualização e publicação. Atividade ao vivo não confirmada.",
+  "updatedAt": "2026-11-29T07:23:20Z",
+  "snapshotNote": "Snapshot sanitizado do checkpoint V107. O site consulta os dados a cada 60 segundos; a sincronização automática verificará novos checkpoints a cada 15 minutos após configuração do segredo read-only.",
   "release": {
     "passed": 0,
     "total": 6
   },
   "stage": {
-    "title": "Controlador de referência preparado; publicação do painel pendente",
-    "detail": "O V74 foi extraído para uma unidade C++ e recebeu alvo CMake e proteção de AutoTune. Integração nativa, compilação e testes seguem pendentes; o site aguarda um repositório público isolado."
+    "title": "CMake raiz dos componentes recuperados preparado",
+    "detail": "Um CMakeLists.txt de raiz agrega os módulos de gráficos, telemetria, ponte de runtime e controlador de referência, além dos alvos de teste existentes. Nenhuma compilação ou teste foi executado; a base upstream completa do viewer ainda não foi importada."
   },
   "developer": {
     "activityConfirmed": false,
-    "message": "Último status confirmado: fonte do controlador V74 preparada e transcript original preservado. Nenhuma compilação ou execução de testes foi feita; programação ao vivo não está confirmada."
+    "message": "O último commit registrado agrega os componentes recuperados ao CMake de raiz. Não houve build ou teste; atividade humana ao vivo não está confirmada.",
+    "status": "idle"
   },
   "commitSnapshot": {
-    "count": 51,
-    "note": "51 commits verificados no branch privado até 29/11/2026 06:43:37 UTC; este snapshot de status não está incluído."
+    "count": 54,
+    "note": "54 commits verificados na branch privada; snapshot público atualizado separadamente."
   },
   "modules": [
     {
@@ -100,12 +101,17 @@
     }
   ],
   "infrastructure": {
-    "publicationStatus": "Arquivos enviados; ativação do Pages pendente",
+    "publicationStatus": "GitHub Pages habilitado; acesso HTTPS pendente de validação externa",
     "paidServicesStarted": 0,
     "billingVerified": false,
-    "message": "Repositório separado criado para o painel informativo. Ativação do Pages e validação pública pendentes. Nenhum serviço pago iniciado nesta operação."
+    "syncAuthorization": "Aguardando segredo read-only PHANTON_PRIVATE_STATUS_READ_TOKEN",
+    "message": "Workflow gratuito de sincronização configurado no repositório público; aguardando segredo de leitura limitada para o status privado. Apenas JSON validado será publicado. A API do GitHub confirma Pages habilitado; teste HTTP direto indisponível nesta sessão. Nenhum serviço pago iniciado."
   },
   "events": [
+    {
+      "at": "2026-11-29T07:17:24Z",
+      "message": "Build CMake de raiz adicionado para agregar os componentes recuperados; build/testes ainda não executados."
+    },
     {
       "at": "2026-11-29T06:43:37Z",
       "message": "Controlador V74 extraído para C++ compilável, transcript original preservado e alvo de testes CMake adicionado; compilação/testes não executados."
@@ -122,5 +128,11 @@
       "at": "2026-11-29T06:10:43Z",
       "message": "Frontend público sanitizado, responsivo e snapshot de status registrados no branch privado; site ainda não publicado."
     }
-  ]
+  ],
+  "lastActivityAt": "2026-11-29T07:17:24Z",
+  "fileSnapshot": {
+    "count": 35,
+    "sourceCount": 19,
+    "note": "35 arquivos rastreados no branch privado; 19 em src/ e modules/."
+  }
 }
