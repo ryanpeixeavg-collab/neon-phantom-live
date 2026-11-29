@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-29T19:45:23Z",
-  "snapshotNote": "V121: observador do loop de frames preparado contra upstream fixado; lê o preset nativo e não altera configurações. Sem build/teste.",
+  "updatedAt": "2026-11-29T19:47:24Z",
+  "snapshotNote": "V121: hook de observação preparado; 116 commits verificados até o checkpoint, sem build/teste.",
   "release": {
     "passed": 0,
     "total": 6
@@ -17,8 +17,9 @@
     "waitingForAuthorization": true
   },
   "commitSnapshot": {
-    "count": 111,
-    "note": "111 commits da branch de recuperação à frente de main, verificados por comparação no GitHub."
+    "count": 116,
+    "asOfHead": "2e19125a9f11bdcd13148f53124f4319c4cc7d42",
+    "note": "116 commits ahead of main, verificados por comparação no GitHub até o head do resultado V121. O commit subsequente deste snapshot fica fora da contagem."
   },
   "modules": [
     {
