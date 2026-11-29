@@ -136,14 +136,36 @@
     setText("stage-description", data.stage?.detail || "Sem descrição de etapa.");
     setText("commit-count", data.commitSnapshot?.count ?? "—");
     setText("commit-count-note", data.commitSnapshot?.note || "Snapshot histórico; não é contagem ao vivo.");
+    setText("file-count", data.fileSnapshot?.count ?? "—");
+    setText("file-count-note", data.fileSnapshot?.note || "Contagem de arquivos não informada.");
+    setText("last-activity", data.lastActivityAt ? dateTime(data.lastActivityAt) : "Não confirmada");
 
     const developer = data.developer || {};
     const indicator = $("developer-indicator");
-    indicator.classList.remove("is-loading", "is-active");
-    const confirmed = developer.activityConfirmed === true;
-    if (confirmed) indicator.classList.add("is-active");
-    setText("developer-label", confirmed ? "DESENVOLVEDOR PROGRAMANDO" : "ÚLTIMO STATUS CONHECIDO");
-    setText("developer-message", developer.message || "Atividade ao vivo não confirmada.");
+    const validation = data.validation || {};
+    const errorCount = Number(validation.errorCount) || 0;
+    const hasErrors = errorCount > 0 ||
+      validation.status === "error" ||
+      developer.status === "error" ||
+      (Array.isArray(validation.errors) && validation.errors.length > 0);
+    const isBuilding = Number(validation.buildsInProgress) > 0 ||
+      validation.status === "building";
+    const state = hasErrors ? "error" : isBuilding ? "building" :
+      developer.activityConfirmed === true ? "active" :
+      (developer.waitingForAuthorization === true || developer.status === "waiting")
+        ? "waiting" : "idle";
+    const states = {
+      active: { className: "is-active", label: "DESENVOLVIMENTO CONFIRMADO", fallback: "Atividade de desenvolvimento confirmada." },
+      building: { className: "is-building", label: "COMPILAÇÃO EM ANDAMENTO", fallback: "Uma compilação está registrada como em andamento." },
+      waiting: { className: "is-waiting", label: "AGUARDANDO RECURSOS / AUTORIZAÇÃO", fallback: "Aguardando recurso ou autorização confirmada." },
+      error: { className: "is-error", label: "ERRO / BLOQUEIO TÉCNICO", fallback: "Um erro ou bloqueio técnico foi registrado." },
+      idle: { className: "is-idle", label: "SEM ATIVIDADE RECENTE CONFIRMADA", fallback: "Não há atividade recente confirmada." }
+    };
+    const developerState = states[state];
+    indicator.classList.remove("is-loading", "is-active", "is-building", "is-waiting", "is-error", "is-idle");
+    indicator.classList.add(developerState.className);
+    setText("developer-label", developerState.label);
+    setText("developer-message", developer.message || developerState.fallback);
 
     setText("last-updated", dateTime(data.updatedAt));
     setText("snapshot-note", data.snapshotNote || "Snapshot de dados sanitizados.");
