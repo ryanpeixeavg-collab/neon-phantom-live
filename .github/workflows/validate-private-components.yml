@@ -84,7 +84,7 @@ jobs:
                   "viewport": 'name="viewport"' in html,
                   "responsive_css": "@media" in css,
                   "refresh_60s": bool(re.search(
-                      r"setInterval\\s*\\(\\s*refresh\\s*,\\s*60_000\\s*\\)", app)),
+                      r"setInterval\s*\(\s*refresh\s*,\s*60_000\s*\)", app)),
                   "pinned_mary_notice": "Mary, meu amor" in html
                       and "TEMPORARIAMENTE AUSENTE" in html,
               }
