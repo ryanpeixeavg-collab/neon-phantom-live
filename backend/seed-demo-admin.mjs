@@ -1,0 +1,13 @@
+import { DatabaseSync } from 'node:sqlite';
+import { randomBytes,scryptSync } from 'node:crypto';
+import { resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+const path=resolve(process.env.PHANTON_DATA_DIR||'private-data','accounts.sqlite');
+if(!existsSync(path))throw Error('Start the local server once, then stop it before seeding.');
+const db=new DatabaseSync(path);
+const email='admin-'+randomBytes(6).toString('hex')+'@example.invalid';
+const password=randomBytes(24).toString('base64url');
+const salt=randomBytes(16).toString('hex');
+db.prepare('INSERT INTO users(id,email,salt,password_hash,role,created_at) VALUES(?,?,?,?,?,?)').run(randomBytes(16).toString('hex'),email,salt,scryptSync(password,Buffer.from(salt,'hex'),64).toString('hex'),'admin',Date.now());
+db.close();
+console.log('LOCAL TEST ADMIN ONLY\nEmail: '+email+'\nTemporary test password: '+password);

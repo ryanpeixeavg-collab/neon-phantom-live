@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
+import { DatabaseSync } from 'node:sqlite';
 test('local accounts and billing safety',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'phanton-local-'));
  const port=18787,origin='http://127.0.0.1:'+port;
@@ -13,6 +14,7 @@ test('local accounts and billing safety',async()=>{
   await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('server exited')}),new Promise((_,reject)=>setTimeout(()=>reject(Error('startup timeout')),5000).unref())]);
   const request=(path,method='GET',data,cookie,source=origin)=>fetch(origin+path,{method,headers:{Origin:source,...(data?{'Content-Type':'application/json'}:{}),...(cookie?{Cookie:cookie}:{})},...(data?{body:JSON.stringify(data)}:{})});
   const credentials={email:'test@example.invalid',password:'test-only-password'};
+  const page=await request('/');assert.equal(page.status,200);assert.match(await page.text(),/Laboratório|LABORATÓRIO/);assert.match(page.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.equal((await request('/backend/server.mjs')).status,404);assert.equal((await request('/api/me/payments')).status,401);
   assert.equal((await request('/api/me')).status,401);
   assert.equal((await request('/api/register','POST',credentials,undefined,'http://invalid.example')).status,403);
   assert.equal((await request('/api/register','POST',{...credentials,password:'short'})).status,400);
@@ -24,9 +26,11 @@ test('local accounts and billing safety',async()=>{
   const me=await (await request('/api/me','GET',undefined,cookie)).json();
   assert.equal(me.role,'customer');assert.equal(me.plan,'free');assert.equal(me.billingEnabled,false);
   assert.equal((await request('/api/admin/finance','GET',undefined,cookie)).status,403);
+  assert.deepEqual((await (await request('/api/me/payments','GET',undefined,cookie)).json()).payments,[]);
+  const db=new DatabaseSync(join(dir,'accounts.sqlite'));try{const user=db.prepare('SELECT id FROM users WHERE email=?').get(credentials.email);db.prepare('UPDATE users SET role=? WHERE id=?').run('admin',user.id);const admin=await request('/api/admin/finance','GET',undefined,cookie);assert.equal(admin.status,200);assert.equal((await admin.json()).billingEnabled,false);db.prepare('UPDATE users SET role=? WHERE id=?').run('customer',user.id);}finally{db.close();}
   assert.equal((await request('/api/checkout','POST',{},cookie)).status,503);
   assert.equal((await request('/api/webhook','POST',{})).status,503);
   assert.equal((await request('/api/logout','POST',undefined,cookie)).status,200);
   assert.equal((await request('/api/me','GET',undefined,cookie)).status,401);
- }finally{child.kill();await once(child,'exit');}
+ }finally{if(child.exitCode===null&&child.signalCode===null){const done=once(child,'exit');child.kill();await done;}rmSync(dir,{recursive:true,force:true});}
 });
