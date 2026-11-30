@@ -1,0 +1,7 @@
+private-data/
+.env
+.env.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+node_modules/
