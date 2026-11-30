@@ -1,0 +1,3 @@
+"use strict";
+const prices=[[0,0,0,0],[49.9,499.9,9.99,99.9],[89.9,899.9,17.99,179.9]];
+function update(){const currency=document.querySelector('[name="currency"]:checked').value;const annual=document.querySelector('[name="period"]:checked').value==="year";const fmt=new Intl.NumberFormat(currency==="BRL"?"pt-BR":"en-US",{style:"currency",currency});prices.forEach((p,i)=>{const v=p[(currency==="BRL"?0:2)+(annual?1:0)];document.getElementById("price-"+i).textContent=v?fmt.format(v):"Grátis";document.getElementById("period-"+i).textContent=v?(annual?"por ano (total)":"por mês"):"Sem mensalidade";});}document.querySelectorAll(".controls input").forEach(el=>el.addEventListener("change",update));update();

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#07090d">
+  <meta name="description" content="Acompanhe o desenvolvimento do Phanton Viewer NEON PHANTOM com dados verificáveis.">
+  <title>NEON PHANTOM | Central de Desenvolvimento</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <div class="grid-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="NEON PHANTOM — início">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span><strong>NEON PHANTOM</strong><small>DEVELOPMENT CENTER</small></span>
+    </a>
+    <div class="topbar-status">
+      <span class="status-led" aria-hidden="true"></span>
+      <span id="connection-label">CARREGANDO SNAPSHOT</span>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> STATUS PÚBLICO · DADOS SANITIZADOS</p>
+        <h1 id="page-title">PHANTON<br><span>VIEWER</span></h1>
+        <p class="hero-subtitle">Ultimate Performance Edition</p>
+        <p class="hero-description">Acompanhe o progresso confirmado do projeto. O painel mostra snapshots reais; não apresenta atividade ao vivo sem confirmação.</p>
+        <div class="hero-tags">
+          <span class="tag tag-red">● NEON PHANTOM</span>
+          <span class="tag tag-cyan">C++ · MULTIPLATAFORMA</span>
+          <span class="tag">FREE + VIP · EM DESENVOLVIMENTO</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Estado atual">
+        <div class="hero-card-top"><span>ESTADO DO PROJETO</span><span class="card-index">NP / 102</span></div>
+        <div id="developer-indicator" class="developer-indicator is-loading">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <strong id="developer-label">CARREGANDO</strong>
+        </div>
+        <p id="developer-message" class="hero-card-message">Obtendo o último status confirmado…</p>
+        <div class="pinned-developer-status is-reported" role="status">
+          <span class="pinned-status-led" aria-hidden="true"></span>
+          <span><strong>DESENVOLVEDOR ONLINE · INFORMADO PELO TITULAR</strong><small>DESENVOLVIMENTO RETOMADO · ESTE INDICADOR NÃO É ATIVIDADE AO VIVO</small></span>
+        </div>
+        <div class="hero-card-rule"></div>
+        <div class="last-seen">
+          <span>ÚLTIMA ATUALIZAÇÃO DOS DADOS</span>
+          <time id="last-updated">—</time>
+        </div>
+        <div class="last-seen">
+          <span>ÚLTIMO COMMIT REGISTRADO</span>
+          <time id="last-activity">—</time>
+        </div>
+        <div class="last-seen refresh-row">
+          <span>ÚLTIMA CONSULTA</span>
+          <span id="last-refresh">—</span>
+        </div>
+        <button id="refresh-button" class="refresh-button" type="button">
+          <span aria-hidden="true">↻</span> Atualizar dados
+        </button>
+      </aside>
+    </section>
+
+    <section class="snapshot-note" aria-live="polite">
+      <span class="snapshot-icon" aria-hidden="true">i</span>
+      <p id="snapshot-note">Carregando dados públicos sanitizados.</p>
+    </section>
+
+    <section class="section-block latest-updates-section" aria-labelledby="latest-updates-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ATUALIZAÇÃO DO TITULAR · FIXADA</p>
+          <h2 id="latest-updates-heading">Últimas atualizações do projeto</h2>
+        </div>
+        <span class="pinned-update-label">NOVA MENSAGEM · FIXADA</span>
+      </div>
+      <article class="pinned-update-card">
+        <span class="heart pinned-update-heart" aria-label="coração vermelho animado" role="img">♥</span>
+        <div class="pinned-update-copy">
+          <p class="pinned-developer-line">DESENVOLVIMENTO RETOMADO · RETORNO INFORMADO PELO TITULAR</p>
+          <p class="pinned-message">ESTOU DE VOLTA!<br><br>
+          O desenvolvimento do Phanton Viewer foi retomado.<br><br>
+          Estou novamente dedicado ao projeto, trabalhando para construir algo incrível e inovador.<br><br>
+          Mary, meu amor, obrigado pela paciência, compreensão e carinho.<br><br>
+          Cada etapa desse projeto representa muito trabalho, dedicação e um sonho que estou transformando em realidade.<br><br>
+          TE AMO, MEU AMOR! ❤️</p>
+          <p class="pinned-signature">NEMO ACTOR SABRA<br>NEON PHANTOM</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block" aria-labelledby="overview-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / VISÃO GERAL</p><h2 id="overview-heading">Progresso verificável</h2></div>
+        <span class="section-side-label">GATES DE RELEASE</span>
+      </div>
+      <div class="overview-grid">
+        <article class="metric-card progress-card">
+          <div class="metric-top"><span>PRONTO PARA RELEASE</span><span class="metric-symbol red">◉</span></div>
+          <div class="progress-number"><span id="progress-percent">—</span><small>%</small></div>
+          <progress id="release-progress" max="100" value="0" aria-label="Percentual dos gates de release aprovados"></progress>
+          <p id="progress-caption" class="metric-caption">Verificando critérios…</p>
+          <p class="metric-footnote">Só conta com evidência de integração, execução e artefato.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>ETAPA ATUAL</span><span class="metric-symbol cyan">⌁</span></div>
+          <h3 id="stage-title" class="stage-value">Carregando…</h3>
+          <p id="stage-description" class="metric-caption">—</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>COMMITS NO SNAPSHOT</span><span class="metric-symbol red">⌘</span></div>
+          <div class="count-value" id="commit-count">—</div>
+          <p id="commit-count-note" class="metric-caption">—</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>ARQUIVOS RASTREADOS</span><span class="metric-symbol cyan">▤</span></div>
+          <div class="count-value" id="file-count">—</div>
+          <p id="file-count-note" class="metric-caption">—</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="activity-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / FLUXO REAL</p><h2 id="activity-heading">Terminal de desenvolvimento</h2></div>
+        <span class="terminal-chip"><span class="terminal-led"></span> EVENTOS REGISTRADOS</span>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-titlebar">
+          <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span>phanton-status — public snapshot</span>
+          <span class="terminal-lock">SANITIZADO</span>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-intro"><span class="terminal-prompt">›</span> Eventos confirmados do histórico de desenvolvimento</p>
+          <ol id="event-list" class="event-list" aria-live="polite">
+            <li class="event-loading"><span class="loading-spinner" aria-hidden="true"></span> Carregando eventos…</li>
+          </ol>
+          <p class="terminal-cursor-line"><span class="terminal-prompt">›</span> <span id="terminal-state">Aguardando dados do snapshot</span><span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="modules-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / IMPLEMENTAÇÃO</p><h2 id="modules-heading">Módulos e validação</h2></div>
+        <span class="section-side-label">FONTE ≠ BUILD APROVADO</span>
+      </div>
+      <div class="module-grid" id="module-list">
+        <article class="module-card module-loading"><span class="loading-spinner" aria-hidden="true"></span><span>Carregando módulos…</span></article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="platforms-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 / MATRIZ DE PLATAFORMAS</p><h2 id="platforms-heading">Progresso por sistema</h2></div>
+        <span class="section-side-label">SEM RESULTADOS SIMULADOS</span>
+      </div>
+      <div class="platform-grid" id="platform-list"></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="product-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">05 / PRODUTO</p><h2 id="product-heading">FREE &amp; VIP</h2></div>
+        <span class="section-side-label">COMERCIALIZAÇÃO NÃO INICIADA</span>
+      </div>
+      <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <section class="section-block mary-section" aria-label="Mensagem especial">
+      <div class="mary-card">
+        <span class="heart" aria-label="coração vermelho" role="img">♥</span>
+        <div>
+          <p class="eyebrow">UMA MENSAGEM ESPECIAL</p>
+          <p class="mary-message">MARY, MEU AMOR, ESTOU FOCADO<br class="desktop-break"> NO DESENVOLVIMENTO DO MEU PROJETO.<br>
+          É MUITO TRABALHO E DEDICAÇÃO.<br>
+          FIQUE TRANQUILA E ACREDITE EM MIM.<br>
+          ESTOU CONSTRUINDO ALGO ESPECIAL.<br>
+          TE AMO.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block infrastructure-section" aria-labelledby="infra-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">06 / TRANSPARÊNCIA</p><h2 id="infra-heading">Infraestrutura e publicação</h2></div>
+        <span class="section-side-label">CUSTO CONTROLADO</span>
+      </div>
+      <div class="infra-card">
+        <div class="infra-indicator"><span class="status-led" aria-hidden="true"></span><strong id="publication-status">Carregando…</strong></div>
+        <p id="infra-message">—</p>
+        <div class="infra-facts">
+          <div><span>SERVIÇOS PAGOS INICIADOS</span><strong id="paid-services">—</strong></div>
+          <div><span>COBRANÇA DA CONTA VERIFICADA</span><strong id="billing-verified">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true">N</span><span>NEON PHANTOM</span></div>
+      <p>NEMO ACTOR SABRA · PHANTON VIEWER</p>
+      <p id="footer-updated">Status público baseado em dados sanitizados.</p>
+      <a class="back-top" href="#main">VOLTAR AO TOPO ↑</a>
+    </footer>
+  </main>
+</body>
+</html>
