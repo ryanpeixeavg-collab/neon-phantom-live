@@ -28,6 +28,24 @@ test('local accounts and billing safety',async()=>{
   assert.equal((await request('/api/admin/finance','GET',undefined,cookie)).status,403);
   assert.deepEqual((await (await request('/api/me/payments','GET',undefined,cookie)).json()).payments,[]);
   const db=new DatabaseSync(join(dir,'accounts.sqlite'));try{const user=db.prepare('SELECT id FROM users WHERE email=?').get(credentials.email);db.prepare('UPDATE users SET role=? WHERE id=?').run('admin',user.id);const admin=await request('/api/admin/finance','GET',undefined,cookie);assert.equal(admin.status,200);assert.equal((await admin.json()).billingEnabled,false);db.prepare('UPDATE users SET role=? WHERE id=?').run('customer',user.id);}finally{db.close();}
+  const fixture=new DatabaseSync(join(dir,'accounts.sqlite'));
+  try{
+   const {id}=fixture.prepare('SELECT id FROM users WHERE email=?').get(credentials.email);
+   const put=fixture.prepare('INSERT INTO subscriptions(user_id,plan,state,valid_until) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET plan=excluded.plan,state=excluded.state,valid_until=excluded.valid_until');
+   const getPlan=async()=>(await (await request('/api/me','GET',undefined,cookie)).json()).plan;
+   put.run(id,'vip','active',Date.now()+60000);assert.equal(await getPlan(),'vip');
+   put.run(id,'vip_plus','active',Date.now()+60000);assert.equal(await getPlan(),'vip_plus');
+   put.run(id,'vip_plus','active',Date.now()-1000);assert.equal(await getPlan(),'free');
+   for(const state of ['canceled','expired','past_due','refunded']){put.run(id,'vip',state,Date.now()+60000);assert.equal(await getPlan(),'free');}
+   fixture.prepare('INSERT INTO payments VALUES(?,?,?,?,?,?)').run('fixture-brl',id,'BRL',4990,'paid',Date.now());
+   fixture.prepare('INSERT INTO payments VALUES(?,?,?,?,?,?)').run('fixture-usd',id,'USD',1799,'refunded',Date.now());
+   const history=(await (await request('/api/me/payments','GET',undefined,cookie)).json()).payments;
+   assert.equal(history.length,2);assert.ok(history.some(x=>x.currency==='BRL'&&x.amountMinor===4990&&x.state==='paid'));assert.ok(history.some(x=>x.currency==='USD'&&x.amountMinor===1799&&x.state==='refunded'));
+   fixture.prepare('UPDATE users SET role=? WHERE id=?').run('admin',id);
+   const finance=await (await request('/api/admin/finance','GET',undefined,cookie)).json();
+   assert.equal(finance.amounts.length,2);assert.equal(finance.active.length,0);assert.equal(finance.billingEnabled,false);
+   fixture.prepare('UPDATE users SET role=? WHERE id=?').run('customer',id);
+  }finally{fixture.close();}
   assert.equal((await request('/api/checkout','POST',{},cookie)).status,503);
   assert.equal((await request('/api/webhook','POST',{})).status,503);
   assert.equal((await request('/api/logout','POST',undefined,cookie)).status,200);
